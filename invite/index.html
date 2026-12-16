@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>带一个人，多一个月 — 千汐剪辑 Pro 邀请活动</title>
+<meta name="description" content="千汐剪辑 Pro 邀请活动：你带一个人付费开通，你的授权多 30 天，上不封顶；新人首购减 30 元。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><path d='M11 9l11 7-11 7z' fill='%2334e2a1'/></svg>">
+<style>
+  :root{
+    --bg:#080b10; --bg2:#0d1219; --line:rgba(255,255,255,.08);
+    --fg:#e9eef5; --dim:#8d9aab; --acc:#34e2a1; --gold:#e8b44b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(900px 520px at 15% -10%,rgba(52,226,161,.10),transparent 60%),
+    radial-gradient(760px 460px at 92% 4%,rgba(232,180,75,.07),transparent 62%),var(--bg);
+    color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.72; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 22px}
+  header{border-bottom:1px solid var(--line)}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0; max-width:940px; margin:0 auto; padding-left:22px; padding-right:22px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:var(--fg); text-decoration:none}
+  .brand small{display:block; font-size:11px; color:var(--dim); font-weight:500; letter-spacing:1.4px; text-transform:uppercase}
+  nav a.back{color:var(--dim); text-decoration:none; font-size:14px}
+  nav a.back:hover{color:var(--acc)}
+  .hero{padding:64px 0 20px}
+  .pill{display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(52,226,161,.35); background:rgba(52,226,161,.08);
+    color:#bff5dd; font-size:12.5px; padding:6px 13px; border-radius:999px; letter-spacing:.4px}
+  .pill .dot{width:6px; height:6px; border-radius:50%; background:var(--acc); box-shadow:0 0 8px var(--acc)}
+  h1{font-size:clamp(34px,6.2vw,60px); line-height:1.16; margin:20px 0 6px; letter-spacing:-1px}
+  h1 em{font-style:normal; color:var(--acc)}
+  .lede{font-size:17px; color:#b9c6d6; max-width:640px; margin:14px 0 0}
+  .bignums{display:flex; gap:14px; flex-wrap:wrap; margin:30px 0 6px}
+  .bn{flex:1 1 200px; border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+  .bn b{display:block; font-size:26px; color:var(--acc); letter-spacing:-.5px}
+  .bn span{font-size:13px; color:var(--dim)}
+  h2{font-size:24px; margin:56px 0 6px; letter-spacing:-.3px}
+  .eyebrow{font-size:11.5px; letter-spacing:2.6px; color:var(--acc); text-transform:uppercase; margin-bottom:8px}
+  .steps{margin-top:22px; display:grid; gap:14px}
+  .step{border-left:2px solid rgba(52,226,161,.5); padding:2px 0 2px 18px}
+  .step h3{margin:0 0 4px; font-size:16px}
+  .step p{margin:0; color:#a9b8c9; font-size:14.5px}
+  .rules{margin-top:20px; border:1px solid var(--line); border-radius:14px; padding:20px 22px; background:rgba(255,255,255,.02)}
+  .rules ol{margin:0; padding-left:20px; color:#a9b8c9; font-size:14.5px}
+  .rules li{margin:7px 0}
+  .rules b{color:var(--fg)}
+  .cta{display:flex; gap:12px; flex-wrap:wrap; margin:26px 0 0}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; text-decoration:none; font-size:14.5px; font-weight:600; border:1px solid transparent}
+  .btn-p{background:var(--acc); color:#06231a}
+  .btn-g{border-color:rgba(255,255,255,.16); color:var(--fg)}
+  .btn-g:hover{border-color:rgba(52,226,161,.5)}
+  .posterwrap{margin-top:30px; display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start}
+  .poster{
+    width:360px; height:480px; flex:0 0 auto; border-radius:16px; position:relative; overflow:hidden;
+    background:radial-gradient(420px 300px at 22% 8%,rgba(52,226,161,.16),transparent 62%),
+      radial-gradient(360px 260px at 88% 92%,rgba(232,180,75,.12),transparent 60%),#070a0e;
+    border:1px solid rgba(255,255,255,.1); padding:30px 26px; display:flex; flex-direction:column;
+  }
+  .poster .pt{font-size:11px; letter-spacing:3px; color:var(--acc); text-transform:uppercase}
+  .poster .pbig{font-size:40px; font-weight:800; line-height:1.14; letter-spacing:-1.4px; margin:14px 0 10px}
+  .poster .pbig i{font-style:normal; color:var(--acc)}
+  .poster .psub{font-size:13.5px; color:#a9b8c9; line-height:1.7}
+  .poster .pcode{margin-top:auto; border-top:1px dashed rgba(255,255,255,.18); padding-top:14px; font-size:12.5px; color:var(--dim)}
+  .poster .pcode b{color:var(--gold); letter-spacing:1px}
+  .posternote{flex:1 1 300px; font-size:14px; color:var(--dim)}
+  .posternote b{color:var(--fg)}
+  footer{margin-top:70px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--dim); font-size:13px}
+  .row{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="../">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
+        <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
+      </svg>
+      <span>千汐剪辑<br><small>QianxiCut</small></span>
+    </a>
+    <a class="back" href="../">← 返回首页</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill"><span class="dot"></span>Pro 邀请活动 · 上不封顶</span>
+    <h1>带一个人，<br><em>多一个月</em>。</h1>
+    <p class="lede">
+      你把自己的邀请码发给朋友或家人。他付一次款买 Pro，你的授权就多 30 天。
+      带三个人，就是多三个月；带十个人，就是多十个月。新人首购直接减 <b>30 元</b>。
+    </p>
+
+    <div class="bignums">
+      <div class="bn"><b>+30 天</b><span>你每带来 1 位付费用户</span></div>
+      <div class="bn"><b>−30 元</b><span>新人首购立减</span></div>
+      <div class="bn"><b>不封顶</b><span>带多少攒多少</span></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-p" href="https://github.com/qianxi20/qianxi-cut/issues/new?title=%E7%94%B3%E8%AF%B7%20Pro%20%E9%82%80%E8%AF%B7%E7%A0%81" target="_blank" rel="noopener">申请我的邀请码</a>
+      <a class="btn btn-g" href="../#opensource">先看开源版有什么</a>
+    </div>
+  </div>
+
+  <h2>三步跑完，天数自动算到你账户</h2>
+  <div class="eyebrow">How it works</div>
+  <div class="steps">
+    <div class="step">
+      <h3>1 · 领码</h3>
+      <p>点上面的「申请我的邀请码」，或在私信里说一句「要邀请码」。你会拿到一个专属码，形如 <code>QX-你的编号</code>。一人一码，谁带来的能对上。</p>
+    </div>
+    <div class="step">
+      <h3>2 · 对方下单时备注你的码</h3>
+      <p>朋友买 Pro 时把码填在备注里。有码 → 首购减 30 元，同时这笔算到你名下。没备注的订单事后不补。</p>
+    </div>
+    <div class="step">
+      <h3>3 · 过退款期就到账</h3>
+      <p>对方付款后满 7 天未退款，你的授权到期日自动 +30 天。到账会给你一条通知，写清累计加到哪天。</p>
+    </div>
+  </div>
+
+  <h2>规则四句，避免扯皮</h2>
+  <div class="eyebrow">Terms</div>
+  <div class="rules">
+    <ol>
+      <li><b>计入时点</b>：以被邀请人付款并<b>满 7 天未退款</b>为准。下单不算、加微信不算、口头答应不算。</li>
+      <li><b>退款则追回</b>：被邀请人 7 天内退款，对应 30 天扣回；已用掉的部分从下次续费里扣。</li>
+      <li><b>只延时长，不加设备</b>：一机一码不变，赠送只把同一台设备的到期日往后推，且<b>不可转让、不可折现</b>。</li>
+      <li><b>同一台机器不算新用户</b>：同一设备指纹多开账号、同一支付账号付款，一律不计入。</li>
+    </ol>
+  </div>
+
+  <h2>海报在这儿，截图就能发</h2>
+  <div class="eyebrow">Poster</div>
+  <div class="posterwrap">
+    <div class="poster">
+      <div class="pt">QianxiCut Pro</div>
+      <div class="pbig">带一个人<br><i>多一个月</i></div>
+      <div class="psub">
+        他买 Pro，你多 30 天。<br>
+        新人首购减 30 元。<br>
+        带多少，攒多少。
+      </div>
+      <div class="pcode">我的邀请码：<b>QX-______</b><br>qianxi.qqc.me/invite</div>
+    </div>
+    <div class="posternote">
+      <p><b>怎么用</b>：把这页在手机上打开，长按海报保存图片，然后在截图工具里把自己的邀请码填进 <code>QX-______</code> 的位置（或直接发给对方时用文字补一句）。</p>
+      <p><b>为什么不用 AI 生成的海报</b>：AI 出图的中文经常错字，报价、天数一错就得整张重做。这里用页面渲染，改数字只要改一行文字，永远和规则一致。</p>
+      <p><b>要竖版长图</b>（朋友圈 / 小红书）：说一声，我把这张海报改成 9:16 的一整版，带活动规则小字。</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="row">
+    <span>© 2026 千汐剪辑 QianxiCut</span>
+    <span>活动规则以本页为准 · 最终解释权归作者</span>
+  </div>
+</footer>
+</body>
+</html>
