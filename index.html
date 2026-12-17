@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>千汐剪辑 QianxiCut · 一句话，一条成片</title>
-<meta name="description" content="千汐剪辑 QianxiCut —— 面向 AI 短视频创作者的剪辑自动化工具。给一个主题或一条参考视频，直接产出可导入剪映的草稿包。">
-<meta property="og:title" content="千汐剪辑 QianxiCut · 一句话，一条成片">
-<meta property="og:description" content="给一个主题或一条参考视频，直接产出可导入剪映的草稿包。">
+<title>QianxiCut — One sentence in, one finished cut out</title>
+<meta name="description" content="Editing automation for AI short-form creators. Hand it a topic or a reference video, get a draft project ready to open and keep editing. 面向 AI 短视频创作者的剪辑自动化。">
+<meta property="og:title" content="QianxiCut — One sentence in, one finished cut out">
+<meta property="og:description" content="Hand it a topic or a reference video, get a draft project ready to open and keep editing.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1210'/%3E%3Cpath d='M11 9l11 7-11 7z' fill='%2334e2a1'/%3E%3C/svg%3E">
 <style>
@@ -16,6 +16,7 @@
     --line:rgba(255,255,255,.09);
     --txt:#e8f0ed;
     --dim:#8fa39c;
+    --zh:#6c7f79;
     --mint:#34e2a1;
     --mint-dim:rgba(52,226,161,.14);
     --radius:16px;
@@ -25,11 +26,13 @@
   body{
     background:var(--bg);
     color:var(--txt);
-    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
     line-height:1.7;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
+  /* 中文补充行：小一号、灰一档，不抢主句 */
+  .zh{display:block;margin-top:7px;font-size:13px;line-height:1.72;color:var(--zh);font-weight:400;letter-spacing:0}
   .glow{
     position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
@@ -46,28 +49,28 @@
   }
   .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
 
-  /* nav */
   header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
     background:rgba(7,11,10,.72);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px;margin:0 auto;padding:0 24px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;text-decoration:none;color:var(--txt)}
   .brand svg{flex:0 0 auto}
-  .brand small{color:var(--dim);font-weight:500;letter-spacing:1.5px;font-size:11px;text-transform:uppercase}
-  .navlinks{display:flex;gap:26px;font-size:14px}
+  .brand small{color:var(--dim);font-weight:500;letter-spacing:1.5px;font-size:11px}
+  .navlinks{display:flex;align-items:center;gap:24px;font-size:14px}
   .navlinks a{color:var(--dim);text-decoration:none;transition:color .2s}
   .navlinks a:hover{color:var(--mint)}
-  @media(max-width:720px){.navlinks{display:none}}
+  .navlinks a b{display:block;font-weight:400;font-size:11px;color:#5d6f69;letter-spacing:0;line-height:1.5}
+  @media(max-width:820px){.navlinks{display:none}}
 
-  /* hero */
-  .hero{padding:96px 0 64px;text-align:left}
+  .hero{padding:92px 0 64px;text-align:left}
   .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint);
     background:var(--mint-dim);border:1px solid rgba(52,226,161,.28);border-radius:999px;padding:6px 14px;letter-spacing:.4px}
   .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-  h1{font-size:clamp(34px,5.2vw,60px);line-height:1.16;font-weight:800;letter-spacing:-1px;margin:22px 0 0}
+  h1{font-size:clamp(34px,5.2vw,60px);line-height:1.14;font-weight:800;letter-spacing:-1.6px;margin:22px 0 0}
   h1 em{font-style:normal;color:var(--mint);position:relative}
   h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(52,226,161,.18);border-radius:3px;z-index:-1}
-  .sub{color:var(--dim);font-size:clamp(15px,1.6vw,17.5px);max-width:620px;margin-top:20px}
-  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  h1 .zh{font-size:clamp(15px,1.7vw,18px);margin-top:16px;color:var(--dim);letter-spacing:0;line-height:1.6}
+  .sub{color:var(--dim);font-size:clamp(15px,1.6vw,17.5px);max-width:660px;margin-top:22px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;
     font-size:14.5px;font-weight:600;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s}
   .btn-primary{background:var(--mint);color:#04120c;box-shadow:0 8px 26px rgba(52,226,161,.26)}
@@ -75,19 +78,19 @@
   .btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
   .btn-ghost:hover{border-color:rgba(52,226,161,.45);color:var(--mint)}
 
-  /* stats */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:56px 0 0}
-  .stat{background:#080d0c;padding:22px 20px}
-  .stat b{display:block;font-size:19px;letter-spacing:.2px}
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:52px 0 0}
+  .stat{background:#080d0c;padding:20px 18px}
+  .stat b{display:block;font-size:16px;letter-spacing:.1px;line-height:1.35}
   .stat span{color:var(--dim);font-size:12.5px}
-  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat .zh{font-size:12px;margin-top:4px}
+  @media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-  /* sections */
-  section{padding:84px 0}
+  section{padding:82px 0}
   .eyebrow{color:var(--mint);font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600}
-  h2{font-size:clamp(25px,3.4vw,36px);line-height:1.28;letter-spacing:-.6px;margin:12px 0 14px;font-weight:750}
-  .lead{color:var(--dim);max-width:620px;font-size:15.5px}
+  h2{font-size:clamp(25px,3.4vw,36px);line-height:1.28;letter-spacing:-.8px;margin:12px 0 14px;font-weight:750}
+  h2 .zh{font-size:14px;margin-top:10px}
+  .lead{color:var(--dim);max-width:660px;font-size:15.5px}
 
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
   @media(max-width:760px){.cards{grid-template-columns:1fr}}
@@ -96,10 +99,10 @@
   .card:hover{border-color:rgba(52,226,161,.34);transform:translateY(-3px);background:rgba(255,255,255,.05)}
   .card .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
     background:var(--mint-dim);border:1px solid rgba(52,226,161,.24);margin-bottom:16px}
-  .card h3{font-size:16.5px;margin-bottom:8px;letter-spacing:.2px}
+  .card h3{font-size:16.5px;margin-bottom:8px;letter-spacing:.1px}
   .card p{color:var(--dim);font-size:14px}
+  .card .zh{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.07)}
 
-  /* steps */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
   @media(max-width:820px){.steps{grid-template-columns:1fr}}
   .step{border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;background:linear-gradient(180deg,rgba(52,226,161,.05),transparent 60%)}
@@ -107,15 +110,16 @@
     font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
   .step h3{font-size:16px;margin-bottom:8px}
   .step p{color:var(--dim);font-size:14px}
+  .step .zh{margin-top:9px}
 
-  /* faq */
   .faq{margin-top:40px;border-top:1px solid var(--line)}
   details{border-bottom:1px solid var(--line);padding:20px 4px}
   summary{cursor:pointer;font-size:15.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--mint);font-weight:400}
   details[open] summary::after{content:"–"}
-  details p{color:var(--dim);font-size:14.5px;margin-top:12px;max-width:760px}
+  details p{color:var(--dim);font-size:14.5px;margin-top:12px;max-width:800px}
+  details .zh{margin-top:9px}
 
   footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim);font-size:13px}
   footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
@@ -129,144 +133,175 @@
 
 <header>
   <nav>
-    <div class="brand">
+    <a class="brand" href="./">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
         <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
       </svg>
-      <span>千汐剪辑<br><small>QianxiCut</small></span>
-    </div>
+      <span>QianxiCut<br><small>千汐剪辑</small></span>
+    </a>
     <div class="navlinks">
-      <a href="#feature">功能</a>
-      <a href="#flow">流程</a>
-      <a href="#opensource">开源</a>
-      <a href="works/">作品</a>
-      <a href="buy/">定价</a>
-      <a href="invite/">邀请活动</a>
-      <a href="#faq">常见问题</a>
+      <a href="#feature">Features<b>功能</b></a>
+      <a href="#flow">Workflow<b>流程</b></a>
+      <a href="#opensource">Open source<b>开源</b></a>
+      <a href="works/">Works<b>作品</b></a>
+      <a href="pricing/">Pricing<b>定价</b></a>
+      <a href="#faq">FAQ<b>常见问题</b></a>
     </div>
   </nav>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <span class="pill"><span class="dot"></span>面向 AI 短视频创作者的剪辑自动化</span>
-    <h1>给一句话，<br>拿回<em>一条成片</em>。</h1>
+    <span class="pill"><span class="dot"></span>Editing automation for AI short-form creators</span>
+    <h1>One sentence in.<br>One <em>finished cut</em> out.
+      <span class="zh">给一句话，拿回一条成片。</span>
+    </h1>
     <p class="sub">
-      千汐剪辑 QianxiCut 把选题、分镜、素材、字幕、音量、轨道全部排好，直接产出可导入剪映的草稿包。
-      你不用碰脚本，打开剪映就能接着改。
+      QianxiCut lays out the topic, shot list, footage, subtitles, levels and track order, then hands you a draft project that opens straight in your editor. You never touch a script — you open the project and keep cutting.
+      <span class="zh">千汐剪辑把选题、分镜、素材、字幕、音量、轨道全部排好，直接产出一个能打开的草稿工程。你不用碰脚本，打开就能接着改。</span>
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="#flow">看看它怎么工作
+      <a class="btn btn-primary" href="#flow">See how it works
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="btn btn-ghost" href="#faq">常见问题</a>
+      <a class="btn btn-ghost" href="#faq">Common questions</a>
     </div>
 
     <div class="stats">
-      <div class="stat"><b>一机一码</b><span>授权绑定设备</span></div>
-      <div class="stat"><b>环境预检</b><span>依赖缺失先体检</span></div>
-      <div class="stat"><b>草稿直出</b><span>剪映拖进去就能用</span></div>
-      <div class="stat"><b>持续迭代</b><span>按周更新</span></div>
+      <div class="stat"><b>One key, one machine</b><span>License bound to a device</span><span class="zh">一机一码，授权绑设备</span></div>
+      <div class="stat"><b>Preflight check</b><span>Missing deps, named up front</span><span class="zh">环境预检，缺什么先告诉你</span></div>
+      <div class="stat"><b>Draft, not a render</b><span>Drop it in and edit</span><span class="zh">草稿直出，拖进去就能用</span></div>
+      <div class="stat"><b>Weekly updates</b><span>Templates keep coming</span><span class="zh">按周更新，模板持续加</span></div>
     </div>
   </div>
 
   <section id="feature">
     <div class="eyebrow">Capabilities</div>
-    <h2>它替你做的，是重复劳动</h2>
-    <p class="lead">剪辑里最耗时间的从来不是创意，是拖时间轴、对字幕、调音量。这些千汐剪辑先替你做一遍。</p>
+    <h2>The half that isn't creative
+      <span class="zh">它替你做的，是重复劳动</span>
+    </h2>
+    <p class="lead">The slow part of editing was never the idea. It's dragging clips, syncing subtitles, riding levels. QianxiCut does that pass for you, first.</p>
 
     <div class="cards">
       <article class="card">
         <div class="ico">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#34e2a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <h3>一句话出片</h3>
-        <p>给一个主题，或丢一条参考视频，按分岔问答收敛方向，最终产出成片素材包。</p>
+        <h3>From a single sentence</h3>
+        <p>Name a topic, or drop in a video you want to match. Branching questions narrow the direction, then it builds the asset bundle.</p>
+        <span class="zh">给一个主题，或丢一条参考视频，按分岔问答收敛方向，最终产出成片素材包。</span>
       </article>
       <article class="card">
         <div class="ico">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2.5" stroke="#34e2a1" stroke-width="1.6"/><path d="M7 8h6M7 11.5h4" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round"/></svg>
         </div>
-        <h3>剪映草稿包直出</h3>
-        <p>字幕样式、音量、轨道关系都在包里排好，解压后拖进剪映草稿目录，打开就是半成品。</p>
+        <h3>A draft you open, not a file you rebuild</h3>
+        <p>Subtitle styles, levels and track relationships are already set inside the package. Unzip it into your draft folder and you're looking at a half-finished edit.</p>
+        <span class="zh">字幕样式、音量、轨道关系都在包里排好，解压拖进草稿目录，打开就是半成品。</span>
       </article>
       <article class="card">
         <div class="ico">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2.8l6 2.6v4.3c0 3.6-2.4 6.3-6 7.5-3.6-1.2-6-3.9-6-7.5V5.4l6-2.6z" stroke="#34e2a1" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </div>
-        <h3>一机一码授权</h3>
-        <p>授权与设备绑定，换机需要重新授权，避免一份授权在多台机器上串用。</p>
+        <h3>One key, one machine</h3>
+        <p>The license binds to a device, so a single key can't quietly run on five machines. Moving to a new machine is a transfer, not a repurchase.</p>
+        <span class="zh">授权与设备绑定，一份码不会在多台机器上串用；换机走迁移，不用重买。</span>
       </article>
       <article class="card">
         <div class="ico">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3.5 10a6.5 6.5 0 0 1 11-4.7M16.5 10a6.5 6.5 0 0 1-11 4.7" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round"/><path d="M14.2 2.6v3h-3M5.8 17.4v-3h3" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-        <h3>环境预检</h3>
-        <p>开跑前先自检依赖与运行环境，缺什么直接告诉你补什么，不用对着报错猜。</p>
+        <h3>Preflight, not stack traces</h3>
+        <p>Before the first run it checks dependencies and environment, then tells you what to install. No guessing at error messages.</p>
+        <span class="zh">开跑前先自检依赖与运行环境，缺什么直接说，不用对着报错猜。</span>
       </article>
     </div>
   </section>
 
   <section id="flow">
     <div class="eyebrow">Workflow</div>
-    <h2>三步，从想法到可剪的工程</h2>
-    <p class="lead">不需要写代码，也不需要懂 ffmpeg。你的操作只有三次选择。</p>
+    <h2>Three choices, idea to editable timeline
+      <span class="zh">三步，从想法到可剪的工程</span>
+    </h2>
+    <p class="lead">No code. No ffmpeg flags. You make exactly three decisions, the rest is already laid out.</p>
 
     <div class="steps">
       <div class="step">
-        <h3>给方向</h3>
-        <p>说清主题，或者直接给一条想参考的视频。风格、时长、语速在这里定下来。</p>
+        <h3>Set the direction</h3>
+        <p>Name the topic, or hand it a video you want to match. Style, length and pace are locked in here.</p>
+        <span class="zh">说清主题，或直接给一条想参考的视频。风格、时长、语速在这里定下来。</span>
       </div>
       <div class="step">
-        <h3>过问答</h3>
-        <p>系统把模糊的地方拆成几个分岔问题，你在对话里选完，方案就收敛了。</p>
+        <h3>Answer the branches</h3>
+        <p>Whatever is vague gets split into a few either-or questions. Pick your way through and the plan converges.</p>
+        <span class="zh">模糊的地方拆成几个分岔问题，你在对话里选完，方案就收敛了。</span>
       </div>
       <div class="step">
-        <h3>进剪映</h3>
-        <p>拿到草稿包，解压拖入剪映草稿目录，字幕、音量、轨道已经就位，改完即可导出。</p>
+        <h3>Open the project</h3>
+        <p>Take the draft package, unzip it into your draft folder. Subtitles, levels and tracks are in place — export when you're happy.</p>
+        <span class="zh">拿到草稿包，解压拖进草稿目录，字幕、音量、轨道已经就位，改完即可导出。</span>
       </div>
     </div>
   </section>
 
   <section id="opensource">
     <div class="eyebrow">Open Source</div>
-    <h2>工作流已开源，CC BY-NC-SA 4.0</h2>
+    <h2>The workflow spec is open — CC BY-NC-SA 4.0
+      <span class="zh">工作流已开源，禁止商用</span>
+    </h2>
     <p class="lead">
-      整套剪辑流程规范已公开在 GitHub，中英双语：接单三问、通道选择、风格保单、照剪六步、八步编排流水线、18 条禁忌与 12 项体检、7 套已验证模板。
-      禁止商用；一机一码授权与售卖打包只留在私有版，不开源。
+      The whole editing workflow is published on GitHub in English and Chinese: intake questions, channel choice, style lock, the six-step follow-along, an eight-stage pipeline, 18 hard rules and 12 checks, and 7 validated templates. Commercial use is not permitted; machine-bound licensing and the packaged build stay private.
+      <span class="zh">整套剪辑流程规范已公开在 GitHub，中英双语：接单三问、通道选择、风格保单、照剪六步、八步编排流水线、18 条禁忌与 12 项体检、7 套已验证模板。一机一码授权与售卖打包只留在私有版。</span>
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">在 GitHub 看源码
+      <a class="btn btn-primary" href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">Read it on GitHub
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="btn btn-ghost" href="https://github.com/qianxi20/qianxi-cut/releases" target="_blank" rel="noopener">下载 v1.11.0 压缩包</a>
+      <a class="btn btn-ghost" href="https://github.com/qianxi20/qianxi-cut/releases" target="_blank" rel="noopener">Download v1.11.0</a>
     </div>
     <p class="lead" style="margin-top:22px">
-      开源版要自己装 Node、FFmpeg、接渲染，出问题自己查。想装好就能出片、带一机一码授权与周更模板的，用 <b>Pro 商用授权版</b>。
-      <a href="buy/">¥199/年 或 ¥399 终身，看定价 →</a>
+      The open build means installing Node and FFmpeg and wiring up the renderer yourself. If you'd rather open a project and start cutting, that's the <b>Pro license</b>.
+      <a href="pricing/" style="color:var(--mint);text-decoration:none">See pricing →</a>
+      <span class="zh">开源版要自己装 Node、FFmpeg、接渲染，出问题自己查。想装好就能出片、带一机一码授权与周更模板的，用 Pro 商用授权版。</span>
     </p>
   </section>
 
   <section id="faq">
     <div class="eyebrow">FAQ</div>
-    <h2>上手前你多半会问这些</h2>
+    <h2>What people ask before buying
+      <span class="zh">买之前常问的</span>
+    </h2>
     <div class="faq">
       <details open>
-        <summary>需要会剪辑或者会写代码吗？</summary>
-        <p>都不需要。工具负责排轨道和字幕，你负责判断好不好看。剪映里的常规操作会一点就够改片了。</p>
+        <summary>Do I need to know editing or write code?</summary>
+        <p>Neither. The tool handles track layout and subtitles; you decide whether the cut is any good. Basic familiarity with your editor is enough to fine-tune the result.
+          <span class="zh">都不需要。工具负责排轨道和字幕，你负责判断好不好看。</span>
+        </p>
       </details>
       <details>
-        <summary>产出的是成品视频，还是工程文件？</summary>
-        <p>是可继续编辑的剪映草稿工程，附带成片素材。想直接发布就导出，想改就接着改，不会被锁死。</p>
+        <summary>Do I get a video, or a project file?</summary>
+        <p>An editable draft project plus the source assets. Export it as-is to publish, or keep editing — nothing is flattened or locked.
+          <span class="zh">是可继续编辑的草稿工程，附成片素材。想直接发布就导出，想改就接着改。</span>
+        </p>
       </details>
       <details>
-        <summary>授权是怎么算的？</summary>
-        <p>按设备绑定，一机一码。换电脑需要重新授权，同一份授权不会在多台机器上同时生效。</p>
+        <summary>How does the license work?</summary>
+        <p>It's bound to one device. Moving to another machine is a transfer request, free twice a year. A single license won't run on several machines at once.
+          <span class="zh">按设备绑定，一机一码。换机申请迁移，每年两次免费，同一份授权不会在多台机器上同时生效。</span>
+        </p>
       </details>
       <details>
-        <summary>电脑配置有什么要求？</summary>
-        <p>能正常跑剪映的机器基本都能跑。首次启动会做一次环境预检，缺什么会直接列出来。</p>
+        <summary>Does this work with CapCut?</summary>
+        <p>The draft package follows the Jianying project structure — Jianying is the Chinese edition of CapCut. Importing it straight into international CapCut is not verified yet, so if that's your setup, email first and I'll tell you exactly what works.
+          <span class="zh">草稿包按剪映（CapCut 中文版）的工程结构生成。直接导入国际版 CapCut 还没验证过，如果你是国际版，建议先邮件问一句。</span>
+        </p>
+      </details>
+      <details>
+        <summary>What hardware do I need?</summary>
+        <p>Anything that comfortably runs your editor. The first launch runs a preflight check and lists anything missing.
+          <span class="zh">能正常跑剪辑软件的机器基本都能跑。首次启动会做一次环境预检，缺什么会直接列出来。</span>
+        </p>
       </details>
     </div>
   </section>
@@ -275,8 +310,8 @@
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 千汐剪辑 QianxiCut</span>
-      <span>qianxi.qqc.me</span>
+      <span>© 2026 QianxiCut 千汐剪辑 · qianxi.qqc.me</span>
+      <span><a href="pricing/">Pricing</a> · <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub</a> · <a href="invite/">邀请活动</a></span>
     </div>
   </div>
 </footer>
