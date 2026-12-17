@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>领取双语课件 · 千汐剪辑 QianxiCut</title>
-<meta name="description" content="千汐剪辑 Pro 用户凭兑换码自助下载《AI 应用开发 · 零基础第一周》中英双语 PPT 与 PDF。">
+<title>Claim your courseware | QianxiCut 千汐剪辑</title>
+<meta name="description" content="QianxiCut Pro buyers: enter your redemption code to download the 12-page bilingual courseware as PPTX and PDF.">
 <style>
   :root{
     --bg:#080b10; --line:rgba(255,255,255,.08);
-    --fg:#e9eef5; --dim:#8d9aab; --acc:#34e2a1; --gold:#e8b44b;
+    --fg:#e9eef5; --dim:#8d9aab; --zh:#66757f; --acc:#34e2a1; --gold:#e8b44b;
     --paper:#f7f6f3; --ink:#1c2024; --clay:#b0541e; --pine:#1d4e45;
   }
   *{box-sizing:border-box}
@@ -18,19 +18,22 @@
     color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     line-height:1.72; -webkit-font-smoothing:antialiased;
   }
+  .zh{display:block; margin-top:6px; font-size:12.5px; line-height:1.7; color:var(--zh); font-weight:400; letter-spacing:0}
   .wrap{max-width:820px; margin:0 auto; padding:0 22px}
   header{border-bottom:1px solid var(--line)}
   nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg)}
   .brand span{font-size:15px; font-weight:700; line-height:1.25}
-  .brand small{display:block; font-size:10.5px; font-weight:500; letter-spacing:1.6px; color:var(--dim); text-transform:uppercase}
+  .brand small{display:block; font-size:10.5px; font-weight:500; letter-spacing:1.6px; color:var(--dim)}
   nav a.back{font-size:13px; color:var(--dim); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px}
   nav a.back:hover{color:var(--fg); border-color:rgba(255,255,255,.22)}
+  nav a.back b{font-weight:400; color:#5d6b77; margin-left:5px}
   main{padding:56px 0 72px}
   .eyebrow{font-size:11.5px; letter-spacing:3px; color:var(--acc); text-transform:uppercase; margin-bottom:12px}
-  h1{font-size:38px; line-height:1.18; letter-spacing:-1.2px; margin:0 0 14px; font-weight:800}
+  h1{font-size:38px; line-height:1.16; letter-spacing:-1.2px; margin:0 0 14px; font-weight:800}
   h1 i{font-style:normal; color:var(--gold)}
-  .lede{font-size:15.5px; color:#bac6d4; max-width:600px; margin:0 0 34px}
+  h1 .zh{margin-top:12px; font-size:14.5px; color:var(--dim)}
+  .lede{font-size:15.5px; color:#bac6d4; max-width:620px; margin:0 0 34px}
   .lede b{color:var(--fg)}
   .card{
     border:1px solid var(--line); border-radius:18px; padding:26px;
@@ -64,10 +67,12 @@
   .file .k{font-size:11px; letter-spacing:2px; color:var(--clay); text-transform:uppercase; font-weight:700}
   .file h3{margin:8px 0 6px; font-size:16.5px; line-height:1.35}
   .file p{margin:0; font-size:13px; color:#5a6472; line-height:1.6}
+  .file .zh{color:#737d8a; font-size:12px}
   .file .dl{margin-top:14px; display:inline-block; font-size:12.5px; font-weight:700; color:var(--pine);
     border-bottom:1.5px solid rgba(29,78,69,.35); padding-bottom:2px}
   .note{margin-top:34px; border-left:2px solid rgba(232,180,75,.5); padding:2px 0 2px 16px; font-size:13.5px; color:var(--dim)}
   .note b{color:var(--fg)}
+  .note .zh{color:#5f6d79}
   footer{margin-top:66px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--dim); font-size:13px}
   footer a{color:var(--acc); text-decoration:none}
   .hidden{display:none !important}
@@ -88,63 +93,68 @@
           <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
           <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
         </svg>
-        <span>千汐剪辑<br><small>QianxiCut</small></span>
+        <span>QianxiCut<br><small>千汐剪辑</small></span>
       </a>
-      <a class="back" href="../invite/">← 邀请活动</a>
+      <a class="back" href="../invite/">← Invite<b>邀请活动</b></a>
     </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <div class="eyebrow">Gift · 随 Pro 授权赠送</div>
-    <h1>领取你的<br><i>双语课件</i></h1>
+    <div class="eyebrow">Gift · included with every Pro license</div>
+    <h1>Claim your<br><i>courseware</i>
+      <span class="zh">领取你的双语课件</span>
+    </h1>
     <p class="lede">
-      《AI 应用开发 · 零基础第一周》12 页启动课，<b>中文一行、英文紧跟一行</b>。
-      买了千汐剪辑 Pro 之后，兑换码在授权包或发货消息里，输入就能下。
+      “AI Application Development · Week One” — a 12-page starter lesson, <b>one line of Chinese, one line of English under it</b>.
+      Your code came with the Pro license, in the delivery message or inside the package.
+      <span class="zh">《AI 应用开发 · 零基础第一周》12 页启动课，中文一行、英文紧跟一行。兑换码在授权包或发货消息里，输入就能下。</span>
     </p>
 
     <div class="card" id="gate">
-      <label for="code">兑换码</label>
+      <label for="code">Redemption code 兑换码</label>
       <input id="code" placeholder="QX-0001-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="20">
-      <button id="go">领取课件</button>
-      <p class="hint" id="hint">格式是 <b>QX-四位-四位</b>，字母不区分大小写。</p>
+      <button id="go">Unlock files 领取课件</button>
+      <p class="hint" id="hint">Format is <b>QX-0000-0000</b> — dashes optional, case doesn't matter.<br>格式是 QX-四位-四位，字母不区分大小写。</p>
     </div>
 
     <div id="result" class="hidden">
       <div class="files">
         <a class="file" href="files/qianxi-week1-8f3a2c.pdf" download>
           <div class="fb">
-            <div class="k">PDF · 手机直接看</div>
-            <h3>同名 PDF，不装 Office 也打得开</h3>
-            <p>微信里发出去就能读，适合先在手机上过一遍。</p>
-            <span class="dl">下载 PDF · 448 KB →</span>
+            <div class="k">PDF · reads on a phone</div>
+            <h3>The same deck as PDF</h3>
+            <p>No Office needed. Send it to yourself and read it on the way.</p>
+            <span class="zh">同名 PDF，不装 Office 也打得开，适合先在手机上过一遍。</span>
+            <span class="dl">Download PDF · 448 KB →</span>
           </div>
         </a>
         <a class="file" href="files/qianxi-week1-6d1e47.pptx" download>
           <div class="fb">
-            <div class="k">PPTX · 可编辑</div>
-            <h3>中英双语 PPT，12 页</h3>
-            <p>卡片、代码块、表格都翻过了，改字不用重排。</p>
-            <span class="dl">下载 PPTX · 62 KB →</span>
+            <div class="k">PPTX · editable</div>
+            <h3>Bilingual deck, 12 pages</h3>
+            <p>Cards, code blocks and tables are all real text — retype without re-laying out.</p>
+            <span class="zh">中英双语 PPT，12 页；卡片、代码块、表格都是真文本，改字不用重排。</span>
+            <span class="dl">Download PPTX · 62 KB →</span>
           </div>
         </a>
       </div>
-      <p class="hint ok" id="doneTip">已解锁。两个文件都在这儿，随时可以再回来下。</p>
+      <p class="hint ok" id="doneTip">Unlocked. Both files stay here — come back and download again anytime.<br>已解锁，两个文件都在这儿，随时可以再回来下。</p>
     </div>
 
     <div class="note">
-      <b>关于兑换码</b>：一单一码，跟订单号绑定，不在公开页面上挂链接——所以链接只在验证通过后才出现。
-      要是码丢了，带上订单号找我补发。
+      <b>On the code:</b> one code per order, tied to the order number, and nothing is exposed on a public page — that's why the links only appear after a code checks out. Lost it? Send me the order number and I'll reissue.
+      <span class="zh">关于兑换码：一单一码，跟订单号绑定，不在公开页面挂链接，所以链接只在验证通过后才出现。码丢了，带订单号找我补发。</span>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>千汐剪辑 QianxiCut · 兑换服务</span> ·
-    <a href="../invite/">邀请活动</a> ·
-    <a href="../works/">作品</a>
+    <span>QianxiCut 千汐剪辑 · redemption service</span> ·
+    <a href="../invite/">Invite</a> ·
+    <a href="../works/">Works</a>
   </div>
 </footer>
 
@@ -190,12 +200,12 @@
   async function check(){
     // 只认字母数字：短横、空格、大小写都不影响
     var raw = (input.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if(!raw){ hint.textContent = "先把兑换码填进来。"; hint.className = "hint err"; return; }
+    if(!raw){ hint.textContent = "Enter the code first. 先把兑换码填进来。"; hint.className = "hint err"; return; }
     btn.disabled = true;
-    hint.textContent = "核对中…"; hint.className = "hint";
+    hint.textContent = "Checking… 核对中…"; hint.className = "hint";
     var h = await digest(raw);
     if(h === null){
-      hint.textContent = "这个浏览器算不了校验，换成手机自带浏览器或 Chrome 再试。";
+      hint.textContent = "This browser can't compute the check — try Chrome or your phone's browser. 这个浏览器算不了校验，换一个再试。";
       hint.className = "hint err"; btn.disabled = false; return;
     }
     if(HASHES.indexOf(h) > -1){
@@ -205,7 +215,7 @@
       btn.disabled = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      hint.textContent = "这个码没对上。看看是不是少了一截，或者中间那个短横漏了。";
+      hint.textContent = "That code doesn't match. Check for a missing dash. 这个码没对上，看看是不是少了一截。";
       hint.className = "hint err";
       btn.disabled = false;
     }
