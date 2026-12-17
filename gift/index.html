@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>领取双语课件 · 千汐剪辑 QianxiCut</title>
+<meta name="description" content="千汐剪辑 Pro 用户凭兑换码自助下载《AI 应用开发 · 零基础第一周》中英双语 PPT 与 PDF。">
+<style>
+  :root{
+    --bg:#080b10; --line:rgba(255,255,255,.08);
+    --fg:#e9eef5; --dim:#8d9aab; --acc:#34e2a1; --gold:#e8b44b;
+    --paper:#f7f6f3; --ink:#1c2024; --clay:#b0541e; --pine:#1d4e45;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(900px 520px at 15% -10%,rgba(52,226,161,.10),transparent 60%),
+    radial-gradient(760px 460px at 92% 4%,rgba(232,180,75,.07),transparent 62%),var(--bg);
+    color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.72; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:0 22px}
+  header{border-bottom:1px solid var(--line)}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg)}
+  .brand span{font-size:15px; font-weight:700; line-height:1.25}
+  .brand small{display:block; font-size:10.5px; font-weight:500; letter-spacing:1.6px; color:var(--dim); text-transform:uppercase}
+  nav a.back{font-size:13px; color:var(--dim); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px}
+  nav a.back:hover{color:var(--fg); border-color:rgba(255,255,255,.22)}
+  main{padding:56px 0 72px}
+  .eyebrow{font-size:11.5px; letter-spacing:3px; color:var(--acc); text-transform:uppercase; margin-bottom:12px}
+  h1{font-size:38px; line-height:1.18; letter-spacing:-1.2px; margin:0 0 14px; font-weight:800}
+  h1 i{font-style:normal; color:var(--gold)}
+  .lede{font-size:15.5px; color:#bac6d4; max-width:600px; margin:0 0 34px}
+  .lede b{color:var(--fg)}
+  .card{
+    border:1px solid var(--line); border-radius:18px; padding:26px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  }
+  label{display:block; font-size:12.5px; letter-spacing:1.2px; color:var(--dim); text-transform:uppercase; margin-bottom:10px}
+  input{
+    width:100%; padding:15px 16px; font-size:19px; letter-spacing:3px; font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    color:var(--fg); background:rgba(0,0,0,.32); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; outline:none; text-transform:uppercase;
+  }
+  input:focus{border-color:rgba(52,226,161,.55); box-shadow:0 0 0 3px rgba(52,226,161,.12)}
+  button{
+    width:100%; margin-top:14px; padding:15px; font-size:16px; font-weight:700; cursor:pointer;
+    color:#06231a; background:var(--acc); border:0; border-radius:12px; letter-spacing:.5px;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  button:hover{filter:brightness(1.06)}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.55; cursor:default}
+  .hint{font-size:13px; color:var(--dim); margin:12px 0 0}
+  .hint.err{color:#ff8f7a}
+  .hint.ok{color:var(--acc)}
+  .files{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:6px}
+  .file{
+    display:block; text-decoration:none; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:var(--paper); color:var(--ink); transition:transform .14s ease, box-shadow .14s ease;
+  }
+  .file:hover{transform:translateY(-2px); box-shadow:0 16px 34px rgba(0,0,0,.4)}
+  .file .fb{padding:18px 18px 20px}
+  .file .k{font-size:11px; letter-spacing:2px; color:var(--clay); text-transform:uppercase; font-weight:700}
+  .file h3{margin:8px 0 6px; font-size:16.5px; line-height:1.35}
+  .file p{margin:0; font-size:13px; color:#5a6472; line-height:1.6}
+  .file .dl{margin-top:14px; display:inline-block; font-size:12.5px; font-weight:700; color:var(--pine);
+    border-bottom:1.5px solid rgba(29,78,69,.35); padding-bottom:2px}
+  .note{margin-top:34px; border-left:2px solid rgba(232,180,75,.5); padding:2px 0 2px 16px; font-size:13.5px; color:var(--dim)}
+  .note b{color:var(--fg)}
+  footer{margin-top:66px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--dim); font-size:13px}
+  footer a{color:var(--acc); text-decoration:none}
+  .hidden{display:none !important}
+  @media(max-width:560px){
+    main{padding:38px 0 56px}
+    h1{font-size:29px}
+    .card{padding:20px}
+    input{font-size:17px; letter-spacing:2px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
+          <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
+        </svg>
+        <span>千汐剪辑<br><small>QianxiCut</small></span>
+      </a>
+      <a class="back" href="../invite/">← 邀请活动</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="eyebrow">Gift · 随 Pro 授权赠送</div>
+    <h1>领取你的<br><i>双语课件</i></h1>
+    <p class="lede">
+      《AI 应用开发 · 零基础第一周》12 页启动课，<b>中文一行、英文紧跟一行</b>。
+      买了千汐剪辑 Pro 之后，兑换码在授权包或发货消息里，输入就能下。
+    </p>
+
+    <div class="card" id="gate">
+      <label for="code">兑换码</label>
+      <input id="code" placeholder="QX-0001-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="20">
+      <button id="go">领取课件</button>
+      <p class="hint" id="hint">格式是 <b>QX-四位-四位</b>，字母不区分大小写。</p>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="files">
+        <a class="file" href="files/qianxi-week1-8f3a2c.pdf" download>
+          <div class="fb">
+            <div class="k">PDF · 手机直接看</div>
+            <h3>同名 PDF，不装 Office 也打得开</h3>
+            <p>微信里发出去就能读，适合先在手机上过一遍。</p>
+            <span class="dl">下载 PDF · 448 KB →</span>
+          </div>
+        </a>
+        <a class="file" href="files/qianxi-week1-6d1e47.pptx" download>
+          <div class="fb">
+            <div class="k">PPTX · 可编辑</div>
+            <h3>中英双语 PPT，12 页</h3>
+            <p>卡片、代码块、表格都翻过了，改字不用重排。</p>
+            <span class="dl">下载 PPTX · 62 KB →</span>
+          </div>
+        </a>
+      </div>
+      <p class="hint ok" id="doneTip">已解锁。两个文件都在这儿，随时可以再回来下。</p>
+    </div>
+
+    <div class="note">
+      <b>关于兑换码</b>：一单一码，跟订单号绑定，不在公开页面上挂链接——所以链接只在验证通过后才出现。
+      要是码丢了，带上订单号找我补发。
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>千汐剪辑 QianxiCut · 兑换服务</span> ·
+    <a href="../invite/">邀请活动</a> ·
+    <a href="../works/">作品</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 兑换码只存 SHA-256，页面里没有明文码
+  var HASHES = [
+    "830681593c08aaa88a7fd7d78dc6f9df1e5100a83949c750dcf4ceac99d8c84c",
+    "01355b43ba17b0386f01b1bf7df5d54c147c4036f206c54d175ec2d3b1cfac8c",
+    "83c7a0740cb339bafb8dbb311329bdbbfe66a062891ed2c082d07995681e35fc",
+    "8601776807743ca158748ce0b160fb81b20adb78354e0f402f6df44ebdaba763",
+    "7a189df56f427d0825bd8f9cfbbea17623afe5e034301f390f9608eda5255462"
+  ];
+  var KEY = "qx_gift_unlocked";
+  var gate = document.getElementById("gate");
+  var result = document.getElementById("result");
+  var input = document.getElementById("code");
+  var btn = document.getElementById("go");
+  var hint = document.getElementById("hint");
+  var HINT_DEFAULT = hint.innerHTML;
+
+  function unlock(){
+    gate.classList.add("hidden");
+    result.classList.remove("hidden");
+  }
+
+  try { if(localStorage.getItem(KEY) === "1") unlock(); } catch(e){}
+
+  function hex(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+
+  async function digest(str){
+    if(window.crypto && crypto.subtle){
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return hex(buf);
+    }
+    return null;
+  }
+
+  async function check(){
+    var raw = (input.value || "").toUpperCase().replace(/\s/g, "");
+    if(!raw){ hint.textContent = "先把兑换码填进来。"; hint.className = "hint err"; return; }
+    btn.disabled = true;
+    hint.textContent = "核对中…"; hint.className = "hint";
+    var h = await digest(raw);
+    if(h === null){
+      hint.textContent = "这个浏览器算不了校验，换成手机自带浏览器或 Chrome 再试。";
+      hint.className = "hint err"; btn.disabled = false; return;
+    }
+    if(HASHES.indexOf(h) > -1){
+      try { localStorage.setItem(KEY, "1"); } catch(e){}
+      hint.innerHTML = HINT_DEFAULT; hint.className = "hint";
+      unlock();
+      btn.disabled = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      hint.textContent = "这个码没对上。看看是不是少了一截，或者中间那个短横漏了。";
+      hint.className = "hint err";
+      btn.disabled = false;
+    }
+  }
+
+  btn.addEventListener("click", check);
+  input.addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
+  input.addEventListener("input", function(){
+    var v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    input.value = v.length > 4 ? (v.length > 8 ? v.slice(0,4) + "-" + v.slice(4,8) + "-" + v.slice(8) : v.slice(0,4) + "-" + v.slice(4)) : v;
+  });
+})();
+</script>
+</body>
+</html>
