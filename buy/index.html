@@ -1,16 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing | QianxiCut 千汐剪辑</title>
-<link rel="canonical" href="../pricing/">
-<meta http-equiv="refresh" content="0; url=../pricing/">
-<script>location.replace("../pricing/");</script>
-<style>body{background:#070b0a;color:#8fa39c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  display:grid;place-items:center;height:100vh;margin:0}a{color:#34e2a1}</style>
+<title>Buy QianxiCut Pro · 199 元买断 · 永久商用</title>
+<meta name="description" content="QianxiCut Pro 永久商用授权，199 元一次买断。扫码付款，24 小时内收到交付包与商用授权书。">
+<link rel="canonical" href="https://qianxi.qqc.me/buy/">
+<meta name="theme-color" content="#070b0a">
+<style>
+:root{
+  --bg:#070b0a; --bg2:#0c1211; --line:#1b2523;
+  --txt:#e8f0ed; --dim:#8fa39c; --mint:#34e2a1; --gold:#e8b44b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.72; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--mint);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+header{border-bottom:1px solid var(--line);padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--mint)}
+header nav a{color:var(--dim);font-size:14px;margin-left:16px}
+
+main{padding:44px 0 20px}
+
+h1{font-size:30px;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--dim);margin:0 0 28px;font-size:15px}
+
+.price{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+  padding:22px 24px;margin-bottom:14px;
+}
+.price .num{font-size:40px;font-weight:700;letter-spacing:-.02em}
+.price .cur{color:var(--dim);font-size:15px}
+.badge{
+  display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:#07120e;background:var(--mint);border-radius:999px;padding:3px 10px;font-weight:700;
+}
+.badge.gold{background:var(--gold)}
+.imply{color:var(--dim);font-size:14px;margin:0 0 34px}
+
+h2{font-size:17px;margin:34px 0 12px;letter-spacing:.01em}
+h2 em{color:var(--mint);font-style:normal;margin-right:8px;font-variant-numeric:tabular-nums}
+
+ul{margin:0 0 8px;padding-left:20px;color:var(--dim);font-size:15px}
+ul li{margin:5px 0}
+ul li b{color:var(--txt);font-weight:600}
+
+/* 支付区 */
+.pay{
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+  padding:24px;margin:30px 0 10px;
+}
+.pay h3{margin:0 0 6px;font-size:16px}
+.pay p.note{color:var(--dim);font-size:14px;margin:0 0 18px}
+.qrs{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.qr{
+  background:#fff;border-radius:12px;padding:12px 12px 8px;text-align:center;
+  width:200px;
+}
+.qr img{display:block;width:176px;height:176px;object-fit:contain;border-radius:6px}
+.qr .cap{color:#43514c;font-size:12px;margin-top:6px;font-weight:600;letter-spacing:.02em}
+
+/* 流程 */
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{
+  counter-increment:s;position:relative;padding:14px 0 14px 46px;
+  border-bottom:1px solid var(--line);color:var(--dim);font-size:15px;
+}
+.steps li:last-child{border-bottom:0}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:14px;
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(52,226,161,.12);color:var(--mint);
+  font-size:13px;font-weight:700;display:grid;place-items:center;
+}
+.steps li b{color:var(--txt)}
+.steps code{
+  background:rgba(255,255,255,.06);padding:2px 6px;border-radius:5px;
+  font-size:13px;color:var(--gold);font-family:ui-monospace,Menlo,Consolas,monospace;
+}
+
+.fine{
+  border-top:1px solid var(--line);margin-top:36px;padding-top:18px;
+  color:var(--dim);font-size:13px;
+}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 46px;color:var(--dim);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer a{color:var(--dim)}
+footer a:hover{color:var(--mint)}
+@media(max-width:520px){
+  h1{font-size:25px}
+  .price .num{font-size:34px}
+  .qrs{gap:14px}
+  .qr{width:calc(50% - 8px);padding:10px 10px 6px}
+  .qr img{width:100%;height:auto;aspect-ratio:1/1}
+}
+</style>
 </head>
 <body>
-<p>Moved to <a href="../pricing/">pricing</a> · 定价页已移到 /pricing/</p>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Qianxi<span>Cut</span></div>
+    <nav>
+      <a href="../">Home</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../gift/">Gift</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>买 Pro，一次付清</h1>
+  <p class="sub">Buy once, keep it forever. 一份给 AI 视频代理用的剪辑工作流，199 元买断，可商用。</p>
+
+  <div class="price">
+    <div class="num">¥199</div>
+    <div class="cur">CNY · 一次买断 / once</div>
+    <div class="badge">Perpetual · 永久</div>
+    <div class="badge gold">Commercial · 可商用</div>
+  </div>
+  <p class="imply">没有年费，没有续订，没有到期日。不绑机器，不需要激活码。</p>
+
+  <h2><em>01</em>你买到的是</h2>
+  <ul>
+    <li><b>SKILL.md</b> — 主入口，规则与流程</li>
+    <li><b>01-接单 → 05-收片</b> — 按干活顺序排好的五个阶段</li>
+    <li><b>06-模板库</b> — 七套片子结构：口播带货 / 店铺上新 / 测评对比 / 剧情种草 / 直播切片 / 长片拆条 / 知识卡点片</li>
+    <li><b>07-手册 + 08-法务</b> — 开工手册、依赖安装、第三方许可清单、免责声明、素材授权登记表</li>
+    <li><b>check_motion.py</b> — 镜头体检脚本</li>
+    <li><b>LICENSE-COMMERCIAL.md</b> — 中英双语商用授权书，可以直接给客户看</li>
+  </ul>
+
+  <h2><em>02</em>付款</h2>
+  <div class="pay">
+    <h3>扫下面的码，付 199 元</h3>
+    <p class="note">Pay ¥199 with either code. 两个码任选一个，付完记得截图。</p>
+    <div class="qrs">
+      <div class="qr">
+        <img src="qr-wechat.png" alt="微信收款码">
+        <div class="cap">微信支付 · WeChat Pay</div>
+      </div>
+      <div class="qr">
+        <img src="qr-alipay.png" alt="支付宝收款码">
+        <div class="cap">支付宝 · Alipay</div>
+      </div>
+    </div>
+  </div>
+
+  <h2><em>03</em>收货</h2>
+  <ol class="steps">
+    <li>扫码付 <b>199 元</b>，截一张付款成功的图。</li>
+    <li>把<b>截图 + 你的邮箱</b>发到 <a class="js-mail" href="#" rel="nofollow">…</a>，标题写「QianxiCut Pro」。</li>
+    <li><b>24 小时内</b>，你会收到一个 zip（约 120 KB）和一份带日期、带授权方名称的商用授权书。</li>
+    <li>解压，把文件夹放进你的 Agent 的 skills 目录，重启即用。</li>
+  </ol>
+
+  <h2><em>04</em>遇到问题</h2>
+  <div class="pay">
+    <p class="note" style="margin-bottom:10px">装不上、跑报错、想先看看包里有什么，都可以直接发邮件，我本人回。<br>Bugs &amp; pre-sales questions — email me directly.</p>
+    <p style="margin:0;font-size:15px"><a class="js-mail" href="#" rel="nofollow">…</a></p>
+  </div>
+
+  <p class="fine">
+    不开发票，只出收据。数字内容一经发出不退款 —— 发之前如果你想先看内容清单，发邮件问就行。
+    批量或团队授权（Studio 档）另议，同一邮箱联系。
+  </p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 QianxiCut 千汐剪辑 · qianxi.qqc.me</span>
+      <span><a href="../">Home</a> · <a href="../pricing/">Pricing</a> · <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub</a> · <a href="https://afdian.com/a/qianxicut" target="_blank" rel="noopener">爱发电</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 邮箱用脚本拼装，源码里不留完整地址，减少被爬虫抓走 */
+  var u = '13036399791', d = '163' + '.com';
+  var full = u + '@' + d;
+  var links = document.querySelectorAll('.js-mail');
+  for (var i = 0; i < links.length; i++) {
+    links[i].textContent = full;
+    links[i].setAttribute('href', 'mailto:' + full + '?subject=QianxiCut%20Pro');
+  }
+})();
+</script>
 </body>
 </html>
