@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buy QianxiCut Pro · 199 元买断 · 永久商用</title>
-<meta name="description" content="QianxiCut Pro 永久商用授权，199 元一次买断。扫码付款，24 小时内收到交付包与商用授权书。">
+<title>Buy QianxiCut Pro — $29, once. Yours forever.</title>
+<meta name="description" content="QianxiCut Pro: a perpetual, commercial-use editing workflow for AI short-form creators. $29 one-time. Pay by card or PayPal, delivered within 24 hours.">
 <link rel="canonical" href="https://qianxi.qqc.me/buy/">
 <meta name="theme-color" content="#070b0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QianxiCut Pro — $29, once. Yours forever.">
+<meta property="og:description" content="Perpetual commercial license for an AI short-form editing workflow. One payment, no subscription, no machine lock.">
 <style>
 :root{
   --bg:#070b0a; --bg2:#0c1211; --line:#1b2523;
@@ -37,10 +40,11 @@ h1{font-size:30px;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
 .price{
   display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
   background:var(--bg2);border:1px solid var(--line);border-radius:14px;
-  padding:22px 24px;margin-bottom:14px;
+  padding:22px 24px;margin-bottom:8px;
 }
-.price .num{font-size:40px;font-weight:700;letter-spacing:-.02em}
+.price .num{font-size:42px;font-weight:700;letter-spacing:-.02em}
 .price .cur{color:var(--dim);font-size:15px}
+.price .alt{color:var(--dim);font-size:13px;flex-basis:100%;margin-top:-4px}
 .badge{
   display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
   color:#07120e;background:var(--mint);border-radius:999px;padding:3px 10px;font-weight:700;
@@ -62,6 +66,13 @@ ul li b{color:var(--txt);font-weight:600}
 }
 .pay h3{margin:0 0 6px;font-size:16px}
 .pay p.note{color:var(--dim);font-size:14px;margin:0 0 18px}
+.btn-pay{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--mint);color:#06120d;font-weight:700;font-size:16px;
+  padding:14px 26px;border-radius:10px;letter-spacing:.01em;
+}
+.btn-pay:hover{text-decoration:none;filter:brightness(1.06)}
+.btn-note{color:var(--dim);font-size:13px;margin:12px 0 0}
 .qrs{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
 .qr{
   background:#fff;border-radius:12px;padding:12px 12px 8px;text-align:center;
@@ -69,6 +80,16 @@ ul li b{color:var(--txt);font-weight:600}
 }
 .qr img{display:block;width:176px;height:176px;object-fit:contain;border-radius:6px}
 .qr .cap{color:#43514c;font-size:12px;margin-top:6px;font-weight:600;letter-spacing:.02em}
+
+details.cn{
+  border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:14px 0 0;
+  background:rgba(255,255,255,.02);
+}
+details.cn summary{
+  cursor:pointer;padding:14px 0;color:var(--dim);font-size:14px;outline:none;
+}
+details.cn[open] summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+details.cn .body{padding-bottom:18px}
 
 /* 流程 */
 .steps{counter-reset:s;margin:0;padding:0;list-style:none}
@@ -99,7 +120,8 @@ footer a{color:var(--dim)}
 footer a:hover{color:var(--mint)}
 @media(max-width:520px){
   h1{font-size:25px}
-  .price .num{font-size:34px}
+  .price .num{font-size:36px}
+  .btn-pay{width:100%;justify-content:center}
   .qrs{gap:14px}
   .qr{width:calc(50% - 8px);padding:10px 10px 6px}
   .qr img{width:100%;height:auto;aspect-ratio:1/1}
@@ -121,60 +143,71 @@ footer a:hover{color:var(--mint)}
 
 <main class="wrap">
 
-  <h1>买 Pro，一次付清</h1>
-  <p class="sub">Buy once, keep it forever. 一份给 AI 视频代理用的剪辑工作流，199 元买断，可商用。</p>
+  <h1>Buy Pro. Pay once.</h1>
+  <p class="sub">An editing workflow that turns one sentence into a finished cut — laid out, subtitled, leveled. No subscription, no expiry, no machine lock.</p>
 
   <div class="price">
-    <div class="num">¥199</div>
-    <div class="cur">CNY · 一次买断 / once</div>
-    <div class="badge">Perpetual · 永久</div>
-    <div class="badge gold">Commercial · 可商用</div>
+    <div class="num">$29</div>
+    <div class="cur">USD · one-time</div>
+    <div class="badge">Perpetual</div>
+    <div class="badge gold">Commercial use</div>
+    <div class="alt">Mainland China billing: ¥199 CNY — Alipay / WeChat accepted.</div>
   </div>
-  <p class="imply">没有年费，没有续订，没有到期日。不绑机器，不需要激活码。</p>
+  <p class="imply">One payment. Yours forever. Cut for paying clients, keep the money.</p>
 
-  <h2><em>01</em>你买到的是</h2>
+  <h2><em>01</em>What's in the package</h2>
   <ul>
-    <li><b>SKILL.md</b> — 主入口，规则与流程</li>
-    <li><b>01-接单 → 05-收片</b> — 按干活顺序排好的五个阶段</li>
-    <li><b>06-模板库</b> — 七套片子结构：口播带货 / 店铺上新 / 测评对比 / 剧情种草 / 直播切片 / 长片拆条 / 知识卡点片</li>
-    <li><b>07-手册 + 08-法务</b> — 开工手册、依赖安装、第三方许可清单、免责声明、素材授权登记表</li>
-    <li><b>check_motion.py</b> — 镜头体检脚本</li>
-    <li><b>LICENSE-COMMERCIAL.md</b> — 中英双语商用授权书，可以直接给客户看</li>
+    <li><b>SKILL.md</b> — the entry point: rules, order of operations, failure handling</li>
+    <li><b>Steps 01 → 05</b> — intake, channel choice, style lock, asset build, delivery</li>
+    <li><b>06 · Template library</b> — seven finished formats: talking-head sales, store launch, review compare, story-seed, livestream slicing, long-form splitting, knowledge cut</li>
+    <li><b>07 · Handbook + 08 · Legal</b> — setup guide, dependency install, third-party license list, disclaimer, footage clearance log</li>
+    <li><b>check_motion.py</b> — shot inspector for motion and pace</li>
+    <li><b>LICENSE-COMMERCIAL.md</b> — bilingual commercial license you can show your own clients</li>
   </ul>
 
-  <h2><em>02</em>付款</h2>
+  <h2><em>02</em>Pay</h2>
   <div class="pay">
-    <h3>扫下面的码，付 199 元</h3>
-    <p class="note">Pay ¥199 with either code. 两个码任选一个，付完记得截图。</p>
-    <div class="qrs">
-      <div class="qr">
-        <img src="qr-wechat.png" alt="微信收款码">
-        <div class="cap">微信支付 · WeChat Pay</div>
-      </div>
-      <div class="qr">
-        <img src="qr-alipay.png" alt="支付宝收款码">
-        <div class="cap">支付宝 · Alipay</div>
-      </div>
-    </div>
+    <h3>Pay $29 with PayPal</h3>
+    <p class="note">Card or PayPal balance. You do not need a PayPal account to pay by card.</p>
+    <a class="btn-pay" href="https://www.paypal.com/paypalme/qianxicut/29" target="_blank" rel="noopener">Pay $29 →</a>
+    <p class="note" style="margin-top:10px">Button not opening? Email <a class="js-mail" href="#" rel="nofollow">…</a> and I'll send a PayPal invoice instead — same $29, same 24-hour delivery.</p>
+    <p class="btn-note">After paying, reply to the confirmation email with your receipt — or just email me the receipt number.</p>
   </div>
 
-  <h2><em>03</em>收货</h2>
+  <details class="cn">
+    <summary>中国大陆客户（微信 / 支付宝 · ¥199）— 点开</summary>
+    <div class="body">
+      <p class="note" style="color:var(--dim);font-size:14px;margin:0 0 16px">两个码任选一个，付 199 元，付完截图发我，24 小时内交付。</p>
+      <div class="qrs">
+        <div class="qr">
+          <img src="qr-wechat.png" alt="微信收款码">
+          <div class="cap">微信支付 · WeChat Pay</div>
+        </div>
+        <div class="qr">
+          <img src="qr-alipay.png" alt="支付宝收款码">
+          <div class="cap">支付宝 · Alipay</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <h2><em>03</em>Delivery</h2>
   <ol class="steps">
-    <li>扫码付 <b>199 元</b>，截一张付款成功的图。</li>
-    <li>把<b>截图 + 你的邮箱</b>发到 <a class="js-mail" href="#" rel="nofollow">…</a>，标题写「QianxiCut Pro」。</li>
-    <li><b>24 小时内</b>，你会收到一个 zip（约 120 KB）和一份带日期、带授权方名称的商用授权书。</li>
-    <li>解压，把文件夹放进你的 Agent 的 skills 目录，重启即用。</li>
+    <li>Pay <b>$29</b> (or <b>¥199</b>) and keep the receipt.</li>
+    <li>Send the receipt plus the <b>email address</b> you want the license under to <a class="js-mail" href="#" rel="nofollow">…</a> — subject line <code>QianxiCut Pro</code>.</li>
+    <li><b>Within 24 hours</b> you get a zip (~120 KB) and a dated commercial license certificate with your name on it.</li>
+    <li>Unzip into your agent's skills folder, restart, and you're running.</li>
   </ol>
 
-  <h2><em>04</em>遇到问题</h2>
+  <h2><em>04</em>Support &amp; refunds</h2>
   <div class="pay">
-    <p class="note" style="margin-bottom:10px">装不上、跑报错、想先看看包里有什么，都可以直接发邮件，我本人回。<br>Bugs &amp; pre-sales questions — email me directly.</p>
+    <p class="note" style="margin-bottom:10px">Install failures, runtime errors, or you just want the file list before paying — email me. I answer personally, usually same day (CST).<br>装不上、跑报错、想先看内容清单，都可以直接发邮件，我本人回。</p>
     <p style="margin:0;font-size:15px"><a class="js-mail" href="#" rel="nofollow">…</a></p>
+    <p class="btn-note" style="margin-top:14px">If it doesn't work for your setup, tell me within <b>7 days</b> and I'll refund it — no argument. Beyond that the license is yours permanently.</p>
   </div>
 
   <p class="fine">
-    不开发票，只出收据。数字内容一经发出不退款 —— 发之前如果你想先看内容清单，发邮件问就行。
-    批量或团队授权（Studio 档）另议，同一邮箱联系。
+    Digital goods, delivered by email. Receipt provided; invoices not issued. Team / studio licensing (multiple seats) is available on request at the same address.
   </p>
 
 </main>
@@ -182,8 +215,8 @@ footer a:hover{color:var(--mint)}
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 QianxiCut 千汐剪辑 · qianxi.qqc.me</span>
-      <span><a href="../">Home</a> · <a href="../pricing/">Pricing</a> · <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub</a> · <a href="https://afdian.com/a/qianxicut" target="_blank" rel="noopener">爱发电</a></span>
+      <span>© 2026 QianxiCut · qianxi.qqc.me</span>
+      <span><a href="../">Home</a> · <a href="../pricing/">Pricing</a> · <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub</a> · <a href="https://afdian.com/a/qianxicut" target="_blank" rel="noopener">Afdian</a></span>
     </div>
   </div>
 </footer>
