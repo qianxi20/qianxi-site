@@ -115,8 +115,8 @@
     <div class="card" id="gate">
       <label for="code">Redemption code 兑换码</label>
       <input id="code" placeholder="QX-0001-XXXX" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="20">
-      <button id="go">Unlock files 领取课件</button>
-      <p class="hint" id="hint">Format is <b>QX-0000-0000</b> — dashes optional, case doesn't matter.<br>格式是 QX-四位-四位，字母不区分大小写。</p>
+      <button id="go">Unlock files 领取文件</button>
+      <p class="hint" id="hint">Courseware code starts with <b>QX-</b>; invite gift code starts with <b>GFT-</b>. Dashes optional, case doesn't matter.<br>课件码是 <b>QX-</b> 开头，邀请赠品码是 <b>GFT-</b> 开头；短横可以不打，字母不区分大小写。</p>
     </div>
 
     <div id="result" class="hidden">
@@ -141,6 +141,21 @@
         </a>
       </div>
       <p class="hint ok" id="doneTip">Unlocked. Both files stay here — come back and download again anytime.<br>已解锁，两个文件都在这儿，随时可以再回来下。</p>
+    </div>
+
+    <div id="gresult" class="hidden">
+      <div class="files">
+        <a class="file" href="files/qianxi-hook-templates.md" download>
+          <div class="fb">
+            <div class="k">MD · opens anywhere</div>
+            <h3>Spoken-script template pack · 10 structures</h3>
+            <p>Ten skeletons from hook to close. Fill in any topic and write against the structure — or drop the file into your agent and ask it to draft.</p>
+            <span class="zh">10 个从开场钩子到结尾收束的口播结构，套上任何主题就能写；也可以把这份文件丢给 Agent，让它照结构出稿。</span>
+            <span class="dl">Download .md →</span>
+          </div>
+        </a>
+      </div>
+      <p class="hint ok" id="gdoneTip">Unlocked — this is the invite gift. The link stays here, come back anytime.<br>已解锁，这是邀请赠品；链接一直在这儿，随时可以回来再下。</p>
     </div>
 
     <div class="note">
@@ -168,20 +183,40 @@
     "23fb8aace8dadadf3298a4f199d1395174bfff179998a8b19854661b9a29766f",
     "362e53db6eaeec3a7356ff99851d8bfbcab183ed6ceebfb3b037d09fef79dc61"
   ];
+  var GIFT = [];
   var KEY = "qx_gift_unlocked";
   var gate = document.getElementById("gate");
   var result = document.getElementById("result");
+  var gresult = document.getElementById("gresult");
   var input = document.getElementById("code");
   var btn = document.getElementById("go");
   var hint = document.getElementById("hint");
   var HINT_DEFAULT = hint.innerHTML;
 
-  function unlock(){
+  function unlock(kind){
     gate.classList.add("hidden");
-    result.classList.remove("hidden");
+    if(kind === "gift"){ gresult.classList.remove("hidden"); }
+    else { result.classList.remove("hidden"); }
   }
 
-  try { if(localStorage.getItem(KEY) === "1") unlock(); } catch(e){}
+  try {
+    var saved = localStorage.getItem(KEY);
+    if(saved === "1"){ unlock("qx"); }
+    else if(saved === "gift"){ unlock("gift"); }
+  } catch(e){}
+
+  // 赠品码哈希表由发码脚本累积维护，页面只读不算，所以新码发出去即生效
+  fetch("gft.json", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d){ return; }
+      var arr = Object.prototype.toString.call(d) === "[object Array]" ? d : [d];
+      for(var i = 0; i < arr.length; i++){
+        if(arr[i] && arr[i].v){ GIFT.push(String(arr[i].v).toLowerCase()); }
+        if(arr[i] && arr[i].o){ GIFT.push(String(arr[i].o).toLowerCase()); }
+      }
+    })
+    .catch(function(){});
 
   function hex(buf){
     return Array.prototype.map.call(new Uint8Array(buf), function(b){
@@ -208,10 +243,12 @@
       hint.textContent = "This browser can't compute the check — try Chrome or your phone's browser. 这个浏览器算不了校验，换一个再试。";
       hint.className = "hint err"; btn.disabled = false; return;
     }
-    if(HASHES.indexOf(h) > -1){
-      try { localStorage.setItem(KEY, "1"); } catch(e){}
+    var isQx = HASHES.indexOf(h) > -1;
+    var isGift = GIFT.indexOf(String(h).toLowerCase()) > -1;
+    if(isQx || isGift){
+      try { localStorage.setItem(KEY, isGift ? "gift" : "1"); } catch(e){}
       hint.innerHTML = HINT_DEFAULT; hint.className = "hint";
-      unlock();
+      unlock(isGift ? "gift" : "qx");
       btn.disabled = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
@@ -224,10 +261,13 @@
   btn.addEventListener("click", check);
   input.addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
   input.addEventListener("input", function(){
-    var v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    var v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11);
     if(v.indexOf("QX") === 0){
-      var rest = v.slice(2);
-      input.value = "QX-" + (rest.length > 4 ? rest.slice(0, 4) + "-" + rest.slice(4) : rest);
+      var r1 = v.slice(2);
+      input.value = "QX-" + (r1.length > 4 ? r1.slice(0, 4) + "-" + r1.slice(4) : r1);
+    } else if(v.indexOf("GFT") === 0){
+      var r2 = v.slice(3);
+      input.value = "GFT-" + (r2.length > 4 ? r2.slice(0, 4) + "-" + r2.slice(4) : r2);
     } else {
       input.value = v;
     }
