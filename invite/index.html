@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>带一个人，两人各多一个月 — 千汐剪辑 Pro 邀请活动</title>
-<meta name="description" content="千汐剪辑 Pro 邀请活动：你邀请朋友买 Pro，付款满 7 天不退款后双方各得 30 天，两人合计 4 个月；没买的先拿 7 天体验。">
+<title>Bring one person, you both get a month | QianxiCut Pro</title>
+<meta name="description" content="QianxiCut Pro referral: invite a friend to buy Pro, and once their payment is 7 days old without a refund, you both get +30 days — four months across the two of you.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><path d='M11 9l11 7-11 7z' fill='%2334e2a1'/></svg>">
 <style>
   :root{
     --bg:#080b10; --line:rgba(255,255,255,.08);
-    --fg:#e9eef5; --dim:#8d9aab; --acc:#34e2a1; --gold:#e8b44b;
+    --fg:#e9eef5; --dim:#8d9aab; --zh:#66757f; --acc:#34e2a1; --gold:#e8b44b;
   }
   *{box-sizing:border-box}
   body{
@@ -18,6 +18,7 @@
     color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     line-height:1.72; -webkit-font-smoothing:antialiased;
   }
+  .zh{display:block; margin-top:6px; font-size:12.5px; line-height:1.7; color:var(--zh); font-weight:400; letter-spacing:0}
   .wrap{max-width:940px; margin:0 auto; padding:0 22px}
   header{border-bottom:1px solid var(--line)}
   nav{display:flex; align-items:center; justify-content:space-between; padding:16px 22px; max-width:940px; margin:0 auto}
@@ -25,13 +26,15 @@
   .brand small{display:block; font-size:11px; color:var(--dim); font-weight:500; letter-spacing:1.4px; text-transform:uppercase}
   nav a.back{color:var(--dim); text-decoration:none; font-size:14px}
   nav a.back:hover{color:var(--acc)}
+  nav a.back b{font-weight:400; font-size:11.5px; color:#5d6b77; margin-left:5px}
   .hero{padding:62px 0 18px}
   .pill{display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(52,226,161,.35); background:rgba(52,226,161,.08);
     color:#bff5dd; font-size:12.5px; padding:6px 13px; border-radius:999px; letter-spacing:.4px}
   .pill .dot{width:6px; height:6px; border-radius:50%; background:var(--acc); box-shadow:0 0 8px var(--acc)}
-  h1{font-size:clamp(32px,6vw,58px); line-height:1.16; margin:20px 0 8px; letter-spacing:-1px}
+  h1{font-size:clamp(32px,6vw,56px); line-height:1.14; margin:20px 0 8px; letter-spacing:-1px}
   h1 em{font-style:normal; color:var(--acc)}
-  .lede{font-size:17px; color:#b9c6d6; max-width:660px; margin:14px 0 0}
+  h1 .zh{margin-top:14px; font-size:15px; color:var(--dim)}
+  .lede{font-size:17px; color:#b9c6d6; max-width:680px; margin:14px 0 0}
   .lede b{color:#fff}
   .bignums{display:flex; gap:14px; flex-wrap:wrap; margin:30px 0 4px}
   .bn{flex:1 1 190px; border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
@@ -39,6 +42,7 @@
   .bn.gold b{color:var(--gold)}
   .bn span{font-size:13px; color:var(--dim)}
   h2{font-size:24px; margin:54px 0 4px; letter-spacing:-.3px}
+  h2 .zh{font-size:13px; margin-top:7px}
   .eyebrow{font-size:11.5px; letter-spacing:2.6px; color:var(--acc); text-transform:uppercase; margin-bottom:10px}
   .steps{margin-top:20px; display:grid; gap:14px}
   .step{border-left:2px solid rgba(52,226,161,.5); padding:2px 0 2px 18px}
@@ -49,8 +53,10 @@
   .rules li{margin:8px 0}
   .rules b{color:var(--fg)}
   .note{margin-top:16px; border-left:2px solid var(--gold); padding:6px 0 6px 16px; color:#c9b48c; font-size:14px}
+  .note .zh{color:#9b8a68}
   .cta{display:flex; gap:12px; flex-wrap:wrap; margin:26px 0 0}
   .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; text-decoration:none; font-size:14.5px; font-weight:600; border:1px solid transparent}
+  .btn b{font-weight:400; font-size:12px; opacity:.72}
   .btn-p{background:var(--acc); color:#06231a}
   .btn-g{border-color:rgba(255,255,255,.16); color:var(--fg)}
   .btn-g:hover{border-color:rgba(52,226,161,.5)}
@@ -70,6 +76,7 @@
   .poster .pcode b{color:var(--gold); letter-spacing:1px}
   .posternote{flex:1 1 290px; font-size:14px; color:var(--dim)}
   .posternote b{color:var(--fg)}
+  .posternote p{margin:0 0 14px}
   .giftwrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; margin-top:20px}
   .gift{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,.02)}
   .gift img{width:100%; display:block; border-bottom:1px solid var(--line); background:#fff}
@@ -78,9 +85,10 @@
   .gift p{margin:0; font-size:13px; color:var(--dim); line-height:1.65}
   .gift .tag{display:inline-block; margin-top:11px; font-size:11.5px; color:var(--gold);
     border:1px solid rgba(232,180,75,.35); border-radius:999px; padding:3px 10px}
-  .lock{margin-top:16px; border:1px dashed rgba(255,255,255,.14); border-radius:12px;
-    padding:14px 16px; font-size:13.5px; color:#a9b8c9}
+  .lock{margin-top:16px; border:1px dashed rgba(52,226,161,.3); border-radius:12px;
+    padding:16px 18px; font-size:13.5px; color:#a9b8c9; background:rgba(52,226,161,.04)}
   .lock b{color:var(--fg)}
+  .lock .btn{margin-top:14px}
   footer{margin-top:66px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--dim); font-size:13px}
   .row{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
   a{color:var(--acc)}
@@ -94,100 +102,128 @@
         <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
         <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
       </svg>
-      <span>千汐剪辑<br><small>QianxiCut</small></span>
+      <span>QianxiCut<br><small>千汐剪辑</small></span>
     </a>
-    <a class="back" href="../">← 返回首页</a>
+    <a class="back" href="../">← Home<b>返回首页</b></a>
   </nav>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <span class="pill"><span class="dot"></span>双向奖励 · 双方各得 30 天</span>
-    <h1>带一个人，<br><em>两人各多一个月</em>。</h1>
+    <span class="pill"><span class="dot"></span>Two-way reward · +30 days each</span>
+    <h1>Bring one person.<br><em>You both get a month.</em>
+      <span class="zh">带一个人，两人各多一个月。</span>
+    </h1>
     <p class="lede">
-      你邀请朋友来买 Pro，他付款后满 7 天不退款，<b>你们两个人各多 30 天</b>。
-      买的人带一个人买，成交后双方各得两个月，<b>两人合计 4 个月的使用权</b>（不是一个人拿 4 个月）。
-      他要是暂时不买，先给他 <b>7 天体验</b>。
+      Invite a friend to buy Pro. Once their payment has been in for <b>7 days with no refund</b>, you both get +30 days.
+      So the buyer plus one friend ends up with <b>four months between the two of you</b> — not four months each.
+      If they're not ready to buy, hand them a <b>7-day trial</b> first.
+      <span class="zh">朋友付款满 7 天不退款，你们两人各多 30 天，两人合计 4 个月使用权（不是一个人拿 4 个月）。他暂时不买，先给 7 天体验。</span>
     </p>
 
     <div class="bignums">
-      <div class="bn"><b>+30 天</b><span>你，作为邀请人</span></div>
-      <div class="bn"><b>+30 天</b><span>他，作为被邀请人</span></div>
-      <div class="bn gold"><b>7 天体验</b><span>他没买之前先试</span></div>
+      <div class="bn"><b>+30 days</b><span>You, as the inviter</span></div>
+      <div class="bn"><b>+30 days</b><span>Them, as the invited</span></div>
+      <div class="bn gold"><b>7-day trial</b><span>Before they commit</span></div>
     </div>
 
     <div class="cta">
-      <a class="btn btn-p" href="https://github.com/qianxi20/qianxi-cut/issues/new?title=%E7%94%B3%E8%AF%B7%20Pro%20%E9%82%80%E8%AF%B7%E7%A0%81" target="_blank" rel="noopener">申请我的邀请码</a>
-      <a class="btn btn-g" href="../#opensource">先看开源版有什么</a>
+      <a class="btn btn-p" href="https://github.com/qianxi20/qianxi-cut/issues/new?title=%E7%94%B3%E8%AF%B7%20Pro%20%E9%82%80%E8%AF%B7%E7%A0%81" target="_blank" rel="noopener">Get my invite code <b>申请邀请码</b></a>
+      <a class="btn btn-g" href="../#opensource">What the open build has <b>先看开源版</b></a>
     </div>
   </div>
 
-  <h2>三步，双方到账</h2>
+  <h2>Three steps, both sides paid
+    <span class="zh">三步，双方到账</span>
+  </h2>
   <div class="eyebrow">How it works</div>
   <div class="steps">
     <div class="step">
-      <h3>1 · 你领码，顺手领 7 天体验码</h3>
-      <p>点上面的按钮，或在私信里说一句「要邀请码」。你会拿到一个专属码 <code>QX-你的编号</code>，外加 <b>3 个 7 天体验码</b>，谁想先试就发谁。</p>
+      <h3>1 · Take a code — and three trial codes</h3>
+      <p>Hit the button above, or just say “invite code” in a DM. You get a personal <code>QX-your-number</code> plus <b>three 7-day trial codes</b> to hand out.
+        <span class="zh">点按钮或在私信里说一句「要邀请码」，拿到专属码和 3 个 7 天体验码。</span>
+      </p>
     </div>
     <div class="step">
-      <h3>2 · 他下单时填你的码</h3>
-      <p>朋友买 Pro 时把码填在备注里。有码才算你带来的人，也才有他那份 +30 天。没填的订单事后不补。</p>
+      <h3>2 · They put your code on the order</h3>
+      <p>The code goes in the order note when they buy Pro. No code on the order, no attribution — and no retroactive fix afterwards.
+        <span class="zh">朋友买 Pro 时把码填在备注里。没填的订单事后不补。</span>
+      </p>
     </div>
     <div class="step">
-      <h3>3 · 满 7 天不退款，双方各 +30 天</h3>
-      <p>他付款满 7 天没退，你的到期日 +30 天，他的 +30 天同时生效。双方各收到一条通知，写清加到了哪天。</p>
+      <h3>3 · Seven days later, both clocks move</h3>
+      <p>If the payment stands unrefunded for 7 days, your expiry moves +30 days and theirs does too, at the same moment. Both sides get a note saying which date it landed on.
+        <span class="zh">付款满 7 天未退款，你的到期日 +30 天，他的同时生效，双方各收到一条写清日期的通知。</span>
+      </p>
     </div>
   </div>
 
-  <h2>规则五句，避免扯皮</h2>
+  <h2>Five rules, so nobody argues
+    <span class="zh">规则五句，避免扯皮</span>
+  </h2>
   <div class="eyebrow">Terms</div>
   <div class="rules">
     <ol>
-      <li><b>计入时点</b>：以被邀请人付款并<b>满 7 天未退款</b>为准。下单不算、加微信不算、口头答应不算。</li>
-      <li><b>退款则双方追回</b>：他 7 天内退款，你那 30 天和他那 30 天一起收回；已用掉的天数从下次续费里扣。</li>
-      <li><b>只延时长，不加设备</b>：一机一码不变，赠送只把同一台设备的到期日往后推，不可转让、不可折现。</li>
-      <li><b>同一台机器不算新用户</b>：同一设备指纹多开账号、同一支付账号付款，一律不计入。</li>
-      <li><b>7 天体验有边界</b>：每人最多发 3 个体验码；体验期内只能导出 <b>1 条 60 秒以内</b>的成片且带水印，不可商用。想无限制就付费。</li>
+      <li><b>When it counts:</b> the payment must be <b>7 days old and unrefunded</b>. An order alone doesn't count, a WeChat promise doesn't count, saying yes doesn't count.
+        <span class="zh">计入时点：以被邀请人付款并满 7 天未退款为准。下单不算、口头答应不算。</span>
+      </li>
+      <li><b>Refund claws both back:</b> if they refund inside 7 days, both the +30 and the +30 are withdrawn; days already used are deducted from the next renewal.
+        <span class="zh">退款则双方追回：已用掉的天数从下次续费里扣。</span>
+      </li>
+      <li><b>Time only, never a second device:</b> one key, one machine stays. The bonus pushes the same machine's expiry date out; it can't be transferred or cashed out.
+        <span class="zh">只延时长，不加设备；不可转让、不可折现。</span>
+      </li>
+      <li><b>Same machine isn't a new user:</b> extra accounts on one device fingerprint, or the same payer account, don't count.
+        <span class="zh">同一设备指纹多开账号、同一支付账号付款，一律不计入。</span>
+      </li>
+      <li><b>The trial has an edge:</b> three trial codes per person at most. During the trial you can export <b>one cut under 60 seconds</b>, watermarked, non-commercial. Unlimited means paid.
+        <span class="zh">7 天体验每人最多 3 个码；期内只能导出 1 条 60 秒以内成片且带水印、不可商用。想无限制就付费。</span>
+      </li>
     </ol>
   </div>
   <p class="note">
-    口径提醒：对外一律说「<b>两人合计 4 个月</b>」，不要说成「每人 4 个月」——两回事，说错必起纠纷。
+    Say it the same way every time: <b>four months between two people</b>. Never “four months each” — that's a different promise, and it starts a fight.
+    <span class="zh">口径提醒：对外一律说「两人合计 4 个月」，不要说成「每人 4 个月」，说错必起纠纷。</span>
   </p>
 
-  <h2>买 Pro，顺手带走一整套双语课件</h2>
+  <h2>Buy Pro, take the courseware with it
+    <span class="zh">买 Pro，顺手带走一整套双语课件</span>
+  </h2>
   <div class="eyebrow">Included with purchase</div>
   <p class="lede" style="font-size:15.5px; margin-top:12px">
-    《AI 应用开发 · 零基础第一周》12 页启动课，<b>中文一行、英文紧跟一行</b>——照着讲能上课，发出去能当资料。
-    <b>买了 Pro 就随授权包一起发</b>，不单卖。
+    “AI Application Development · Week One” — 12 pages, <b>a line of Chinese with the English right under it</b>. Read it to teach from, forward it as material. It ships with the Pro license and isn't sold separately.
+    <span class="zh">《AI 应用开发 · 零基础第一周》12 页启动课，照着讲能上课、发出去能当资料。随 Pro 授权包一起发，不单卖。</span>
   </p>
   <div class="giftwrap">
     <div class="gift">
-      <img src="../gift/gift-cover.jpg" alt="中英双语启动课 · 封面" loading="lazy">
+      <img src="../gift/gift-cover.jpg" alt="Bilingual starter lesson — cover" loading="lazy">
       <div class="gb">
-        <h3>中英双语 PPT · 12 页</h3>
-        <p>可编辑 .pptx，61KB。逐段对照：中文在上、英文在下，卡片、代码块、表格都翻过了。</p>
-        <span class="tag">随 Pro 授权赠送</span>
+        <h3>Bilingual deck · 12 pages</h3>
+        <p>Editable .pptx, 62 KB. Chinese line on top, English under it — cards, code blocks and tables all translated.</p>
+        <span class="zh">可编辑 .pptx，逐段对照，卡片、代码块、表格都翻过了。</span>
+        <span class="tag">Included with Pro</span>
       </div>
     </div>
     <div class="gift">
-      <img src="../gift/gift-code.jpg" alt="双语课件 · 内页" loading="lazy">
+      <img src="../gift/gift-code.jpg" alt="Bilingual courseware — inner page" loading="lazy">
       <div class="gb">
-        <h3>同名 PDF · 手机上直接看</h3>
-        <p>同一份内容导成 PDF，485KB。微信直接发，手机不装 Office 也打得开。</p>
-        <span class="tag">随 Pro 授权赠送</span>
+        <h3>The same deck as PDF</h3>
+        <p>448 KB. Opens on a phone with no Office installed, forwards fine in any messenger.</p>
+        <span class="zh">同一份内容导成 PDF，手机不装 Office 也打得开。</span>
+        <span class="tag">Included with Pro</span>
       </div>
     </div>
   </div>
   <p class="lock">
-    <b>已经买了？用兑换码自己取</b>：一单一码，验证通过才会给出下载链接，链接不挂在公开页面上——
-    买了拿得到，没买拿不到。
-  </p>
-  <p style="margin-top:16px">
-    <a href="../gift/" style="display:inline-block; padding:12px 22px; border-radius:12px; background:var(--acc); color:#06231a; font-weight:700; font-size:14.5px; text-decoration:none">凭兑换码领取课件 →</a>
+    <b>Already bought?</b> Don't wait for me to send files — your redemption code is in the delivery message, and the download page opens the moment it checks out.
+    <span class="zh">已经买了？不用等我发文件。兑换码在发货消息里，去兑换页输入就自己下。</span>
+    <a class="btn btn-p" href="../gift/">Open the claim page <b>去兑换页</b></a>
   </p>
 
-  <h2>海报在这儿，截图就能发</h2>
-  <div class="eyebrow">Poster</div>
+  <h2>The poster — screenshot it and send
+    <span class="zh">海报在这儿，截图就能发</span>
+  </h2>
+  <div class="eyebrow">Poster · Chinese, for WeChat</div>
   <div class="posterwrap">
     <div class="poster">
       <div class="pt">QianxiCut Pro</div>
@@ -201,17 +237,23 @@
       <div class="pcode">我的邀请码：<b>QX-______</b><br>qianxi.qqc.me/invite</div>
     </div>
     <div class="posternote">
-      <p><b>怎么用</b>：手机上打开这页，长按海报保存图片，用截图工具把自己的码填进 <code>QX-______</code>，或者发的时候用文字补一句。</p>
-      <p><b>为什么不用 AI 生成海报</b>：AI 出中文常错字，天数、月份一错就得整张重做。这里用页面渲染，改数字只改一行字，永远和规则一致。</p>
-      <p><b>一句话版（发微信）</b>：我在用千汐剪辑 Pro，拿我的码下单，你多一个月我也多一个月。码：<code>QX-你的编号</code></p>
+      <p><b>How to use it:</b> open this page on a phone, long-press the poster to save, then fill your own code into <code>QX-______</code> — or just type the code in the message.
+        <span class="zh">手机上打开这页，长按海报保存，把自己的码填进 QX-______，或者发的时候用文字补一句。</span>
+      </p>
+      <p><b>Why it's rendered, not AI-generated:</b> image models mangle Chinese characters, and one wrong number means redoing the whole poster. Rendered here, the numbers come from the same lines as the rules — always in sync.
+        <span class="zh">AI 出中文常错字，天数、月份一错就得整张重做。这里用页面渲染，改数字只改一行字。</span>
+      </p>
+      <p><b>One-line version:</b> I'm using QianxiCut Pro — order with my code and you get a month, I get a month. Code: <code>QX-your-number</code>
+        <span class="zh">一句话版：我在用千汐剪辑 Pro，拿我的码下单，你多一个月我也多一个月。</span>
+      </p>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="row">
-    <span>© 2026 千汐剪辑 QianxiCut</span>
-    <span>活动规则以本页为准 · 最终解释权归作者</span>
+    <span>© 2026 QianxiCut 千汐剪辑</span>
+    <span>Terms on this page govern · 规则以本页为准</span>
   </div>
 </footer>
 </body>
