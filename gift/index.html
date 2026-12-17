@@ -152,11 +152,11 @@
 (function(){
   // 兑换码只存 SHA-256，页面里没有明文码
   var HASHES = [
-    "830681593c08aaa88a7fd7d78dc6f9df1e5100a83949c750dcf4ceac99d8c84c",
-    "01355b43ba17b0386f01b1bf7df5d54c147c4036f206c54d175ec2d3b1cfac8c",
-    "83c7a0740cb339bafb8dbb311329bdbbfe66a062891ed2c082d07995681e35fc",
-    "8601776807743ca158748ce0b160fb81b20adb78354e0f402f6df44ebdaba763",
-    "7a189df56f427d0825bd8f9cfbbea17623afe5e034301f390f9608eda5255462"
+    "43ca3dc381af5c683b1b9b238ae2b1fed553d00c7dce3af6d7e88e8aea6fe5eb",
+    "411895c5aa1231c99f0e90e552d36d6cf928c3356b36fe90e19b06f48c0ec6c4",
+    "af2e64555a04773ee77f98be5404a3223cb57d005708354b76521cfb1c3cccee",
+    "23fb8aace8dadadf3298a4f199d1395174bfff179998a8b19854661b9a29766f",
+    "362e53db6eaeec3a7356ff99851d8bfbcab183ed6ceebfb3b037d09fef79dc61"
   ];
   var KEY = "qx_gift_unlocked";
   var gate = document.getElementById("gate");
@@ -188,7 +188,8 @@
   }
 
   async function check(){
-    var raw = (input.value || "").toUpperCase().replace(/\s/g, "");
+    // 只认字母数字：短横、空格、大小写都不影响
+    var raw = (input.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if(!raw){ hint.textContent = "先把兑换码填进来。"; hint.className = "hint err"; return; }
     btn.disabled = true;
     hint.textContent = "核对中…"; hint.className = "hint";
@@ -214,7 +215,12 @@
   input.addEventListener("keydown", function(e){ if(e.key === "Enter") check(); });
   input.addEventListener("input", function(){
     var v = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
-    input.value = v.length > 4 ? (v.length > 8 ? v.slice(0,4) + "-" + v.slice(4,8) + "-" + v.slice(8) : v.slice(0,4) + "-" + v.slice(4)) : v;
+    if(v.indexOf("QX") === 0){
+      var rest = v.slice(2);
+      input.value = "QX-" + (rest.length > 4 ? rest.slice(0, 4) + "-" + rest.slice(4) : rest);
+    } else {
+      input.value = v;
+    }
   });
 })();
 </script>
