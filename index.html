@@ -183,12 +183,12 @@
 </header>
 
 <main class="wrap" id="top">
-  <div class="print-only">吴荣辉 · 简历（软件测试工程师）</div>
+  <div class="print-only"><span class="real"></span> · 简历（软件测试工程师）</div>
 
   <!-- ===== 首屏：个人信息 ===== -->
   <section class="hero">
     <div>
-      <h1 class="name"><span class="pub">千汐</span><span class="real">吴荣辉</span></h1>
+      <h1 class="name"><span class="pub">千汐</span><span class="real"></span></h1>
       <div class="role">软件测试工程师 · 独立开发者</div>
       <p class="summary">从 0 到 1 独立做过 4 个落地项目的实践型求职者：写代码、自测、部署上线都自己来，其中包括 2 个公网可访问的网站。会拆需求、写功能用例、复现缺陷并跟到关闭；能用 Python 写脚本做规则校验和数据核对，了解 SQL、Postman、Chrome DevTools 的基本用法。求职软件测试工程师，希望 1 年内独立负责一个模块的测试。</p>
       <div class="chips">
@@ -349,7 +349,7 @@
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 <span class="pub">千汐</span><span class="real">吴荣辉</span> · 个人简历</span>
+      <span>© 2026 <span class="pub">千汐</span><span class="real"></span> · 个人简历</span>
       <span><a href="works/">我的作品</a> · <a href="https://github.com/qianxi20" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </div>
@@ -388,9 +388,18 @@
   }
   // 打印时切换为真名版本（公网页面显示笔名「千汐」）
   var pageTitle = document.title;
-  var realTitle = '吴荣辉 — 软件测试工程师 · 个人简历';
-  window.addEventListener('beforeprint', function(){ document.title = realTitle; showPhone(); });
-  window.addEventListener('afterprint', function(){ document.title = pageTitle; });
+  var realName = String.fromCharCode(21556,33635,36745);
+  var realTitle = realName + ' — 软件测试工程师 · 个人简历';
+  var realSlots = document.querySelectorAll('.real');
+  window.addEventListener('beforeprint', function(){
+    realSlots.forEach(function(n){ n.textContent = realName; });
+    document.title = realTitle;
+    showPhone();
+  });
+  window.addEventListener('afterprint', function(){
+    document.title = pageTitle;
+    realSlots.forEach(function(n){ n.textContent = ''; });
+  });
 
   // 移动端折叠菜单
   var toggle = document.getElementById('navToggle');
