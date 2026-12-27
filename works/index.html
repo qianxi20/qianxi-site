@@ -1,153 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Works — real cuts | QianxiCut</title>
-<meta name="description" content="Cuts actually produced by QianxiCut: the T11 knowledge-beat template, Codex login guides and a WorkBuddy GPT-6.3 direct setup tutorial. No secondary edit, no trailer trick.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f14'/><path d='M11 9l11 7-11 7z' fill='%2334e2a1'/></svg>">
+<title>我的作品 — 吴荣辉</title>
+<meta name="description" content="吴荣辉的作品集：独立开发项目、视频成片与测试实践，按类别整理。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3E%E5%90%B4%3C/text%3E%3C/svg%3E">
 <style>
-  :root{ --bg:#080b10; --line:rgba(255,255,255,.08); --fg:#e9eef5; --dim:#8d9aab; --zh:#66757f; --acc:#34e2a1; --gold:#e8b44b; }
-  *{box-sizing:border-box}
-  body{margin:0; background:radial-gradient(900px 520px at 15% -10%,rgba(52,226,161,.10),transparent 60%),
-    radial-gradient(760px 460px at 92% 4%,rgba(232,180,75,.07),transparent 62%),var(--bg);
-    color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.72; -webkit-font-smoothing:antialiased}
-  .wrap{max-width:1000px; margin:0 auto; padding:0 22px}
-  header{border-bottom:1px solid var(--line)}
-  nav{display:flex; align-items:center; justify-content:space-between; padding:16px 22px; max-width:1000px; margin:0 auto}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; color:var(--fg); text-decoration:none}
-  .brand small{display:block; font-size:11px; color:var(--dim); font-weight:500; letter-spacing:1.4px; text-transform:uppercase}
-  nav a.back{color:var(--dim); text-decoration:none; font-size:14px}
-  nav a.back:hover{color:var(--acc)}
-  nav a.back b{font-weight:400;font-size:11.5px;color:#5d6b77;margin-left:6px}
-  .hero{padding:58px 0 10px}
-  .pill{display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(52,226,161,.35); background:rgba(52,226,161,.08);
-    color:#bff5dd; font-size:12.5px; padding:6px 13px; border-radius:999px}
-  h1{font-size:clamp(30px,5.6vw,50px); line-height:1.16; margin:18px 0 8px; letter-spacing:-1px}
-  h1 em{font-style:normal; color:var(--acc)}
-  .zh{display:block; margin-top:8px; font-size:13px; line-height:1.72; color:var(--zh); font-weight:400; letter-spacing:0}
-  h1 .zh{margin-top:14px; color:var(--dim); font-size:14.5px}
-  .lede{font-size:16.5px; color:#b9c6d6; max-width:700px; margin:12px 0 0}
-  .work{margin-top:44px; border:1px solid var(--line); border-radius:18px; padding:22px; background:rgba(255,255,255,.022)}
-  .workhead{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:baseline; margin-bottom:14px}
-  .workhead h2{margin:0; font-size:20px; letter-spacing:-.2px}
-  .meta{font-size:12.5px; color:var(--dim); letter-spacing:.3px}
-  .meta b{color:var(--acc); font-weight:600}
-  video{width:100%; border-radius:12px; display:block; background:#000; border:1px solid rgba(255,255,255,.07)}
-  .pair{display:grid; grid-template-columns:1fr; gap:18px}
-  .thumb{width:100%; border-radius:12px; display:block; background:#000; border:1px solid rgba(255,255,255,.07); margin-bottom:14px}
-  .note{margin-top:16px; font-size:14px; color:#a9b8c9}
-  .note b{color:var(--fg)}
-  .chips{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0}
-  .chip{font-size:12.5px; border:1px solid rgba(52,226,161,.3); background:rgba(52,226,161,.07); color:#bff5dd; border-radius:999px; padding:4px 11px}
-  .why{margin-top:46px; border-left:2px solid var(--gold); padding:8px 0 8px 18px; color:#c9b48c; font-size:14.5px}
-  .cta{display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 0}
-  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; text-decoration:none; font-size:14.5px; font-weight:600; border:1px solid transparent}
-  .btn b{font-weight:400; font-size:12px; opacity:.7}
-  .btn-p{background:var(--acc); color:#06231a}
-  .btn-g{border-color:rgba(255,255,255,.16); color:var(--fg)}
-  .btn-g:hover{border-color:rgba(52,226,161,.5)}
-  footer{margin-top:64px; border-top:1px solid var(--line); padding:24px 0 40px; color:var(--dim); font-size:13px}
-  .row{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
-  a{color:var(--acc)}
-  @media(min-width:820px){ .pair{grid-template-columns:1.6fr 1fr; align-items:start} }
+  :root{
+    --bg:#f6f7f9;--paper:#ffffff;--ink:#111827;--body:#374151;--muted:#6b7280;
+    --line:#e5e7eb;--accent:#1d4ed8;--accent-soft:#eff4ff;--radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15.5px}
+  .brand:hover{text-decoration:none}
+  .brand i{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+  .brand small{color:var(--muted);font-weight:500;font-size:12px;margin-left:2px}
+  .back{font-size:14px;color:var(--body);font-weight:600}
+  .back:hover{color:var(--accent);text-decoration:none}
+
+  .hero{padding:50px 0 6px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 13px}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.5px;line-height:1.25;margin-top:14px}
+  .lede{color:var(--body);font-size:15.5px;max-width:700px;margin-top:12px}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 8px}
+  .filter{border:1px solid var(--line);background:var(--paper);color:var(--body);font-family:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .filter em{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px;font-size:12px}
+  .filter:hover{border-color:#cbd5e1}
+  .filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filter.active em{color:#cbd5e1}
+
+  .cat{padding-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(20px,2.6vw,25px);font-weight:750;letter-spacing:-.2px}
+  .sec-head small{font-size:11.5px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase;font-weight:600}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .subhead{font-size:14px;font-weight:700;color:var(--body);margin:20px 0 10px;padding-left:9px;border-left:3px solid var(--accent)}
+  .subhead:first-of-type{margin-top:6px}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;display:flex;flex-direction:column;gap:9px}
+  .card-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+  .card h4{font-size:17px;font-weight:700;letter-spacing:.1px}
+  .card .meta{font-size:12px;color:var(--muted);white-space:nowrap}
+  .card .tagline{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+  .card p{font-size:14px;color:var(--body)}
+  .card ul{margin:0 0 0 18px;font-size:13.5px;color:var(--body)}
+  .card li{margin-top:4px}
+  .card li b{color:var(--ink);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .tags span{font-size:12px;color:var(--body);background:#f3f4f6;border-radius:6px;padding:3px 9px}
+  .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:600;margin-top:4px}
+  .wide{grid-column:1 / -1}
+
+  /* 视频 */
+  .video-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .video-card .vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+  .video-card h4{font-size:17px;font-weight:700}
+  .vmeta{font-size:12px;color:var(--muted)}
+  .vmeta b{color:var(--accent);font-weight:600}
+  .vbody{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+  @media(max-width:820px){.vbody{grid-template-columns:1fr}}
+  .vbody video{width:100%;border-radius:10px;display:block;background:#000;border:1px solid var(--line)}
+  .vnote{font-size:13.5px;color:var(--body)}
+  .vnote b{color:var(--ink);font-weight:600}
+  .video-list{display:flex;flex-direction:column;gap:14px}
+
+  footer{padding:40px 0 44px;color:var(--muted);font-size:12.5px}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+  footer a{color:var(--muted)}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
+
 <header>
-  <nav>
-    <a class="brand" href="../">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
-        <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
-      </svg>
-      <span>QianxiCut</span>
-    </a>
-    <a class="back" href="../">← Home</a>
-  </nav>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../"><i>吴</i>吴荣辉<small>作品集</small></a>
+      <a class="back" href="../">← 返回简历</a>
+    </nav>
+  </div>
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <span class="pill">Works · cut by the tool, not animated for it</span>
-    <h1>Not a demo animation.<br><em>Finished cuts.</em></h1>
-    <p class="lede">
-      The cuts below came out of the T11 knowledge-beat template: dark ground, one accent colour, beats on the narration, two-line subtitles. These are the original files that went live, nothing re-edited for this page.
-    </p>
-  </div>
-
-  <section class="work">
-    <div class="workhead">
-      <h2>WorkBuddy + GPT-6.3 — direct domestic setup</h2>
-      <div class="meta"><b>T11 knowledge-beat</b> · 1280×720 · 30fps · 43s</div>
+  <section class="hero">
+    <span class="pill">我的作品集 · WORKS</span>
+    <h1>吴荣辉的作品</h1>
+    <p class="lede">把做过的项目、成片和测试实践按类别放在这里：独立开发的游戏与工具、剪辑成片，以及测试与质量验证记录。</p>
+    <div class="filters" role="group" aria-label="作品分类">
+      <button class="filter active" type="button" data-filter="all">全部 <em>12</em></button>
+      <button class="filter" type="button" data-filter="dev">独立开发 <em>6</em></button>
+      <button class="filter" type="button" data-filter="video">视频成片 <em>3</em></button>
+      <button class="filter" type="button" data-filter="qa">测试与质量 <em>3</em></button>
     </div>
-    <div class="pair">
-      <div>
-        <img class="thumb" src="workbuddy-gpt63.jpg" alt="Cover frame of the WorkBuddy GPT-6.3 setup tutorial">
-        <video controls preload="metadata" poster="workbuddy-gpt63.jpg" src="workbuddy-gpt63.mp4"></video>
-      </div>
-      <div>
-        <p class="note">A setup walkthrough: <b>use GPT-6.3 in WorkBuddy from a domestic network, no relay station</b>. It opens the domestic WorkBuddy, installs the international build in chat, signs in through a direct GitHub connection, and walks through the QQ-mail free signup, acceleration fallback, and account/plan limits.</p>
-        <div class="chips">
-          <span class="chip">Four-step flow</span>
-          <span class="chip">Direct connect</span>
-          <span class="chip">Two-line subs</span>
-          <span class="chip">No face needed</span>
+  </section>
+
+  <!-- ===== 独立开发 ===== -->
+  <section class="cat" data-cat="dev">
+    <div class="sec-head"><h2>独立开发</h2><small>Independent Projects</small></div>
+    <p class="lead">从需求拆分、编码实现到自测上线，都是独立完成。</p>
+
+    <h3 class="subhead">游戏与互动</h3>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><h4>《哥布林防线》竖屏塔防小游戏</h4><span class="meta">2026.12 — 至今</span></div>
+        <span class="tagline">抖音兴趣卡（OpenCard）· V44 通过审核</span>
+        <p>独立完成 11 关竖版塔防小游戏的设计、开发、自测与上线，以抖音兴趣卡形式供用户免登录试玩，迭代到 V44 版本通过平台审核。</p>
+        <ul>
+          <li><b>测试与缺陷：</b>拆 6 类机制写功能用例，按等价类与边界值验证 BOSS 血量（第 3 关 2H、第 4–10 关每关 +0.5H、第 11 关起翻倍）。</li>
+          <li>逐条修复并回归平台审核反馈的「交互异常」，电脑与手机各走查 11 关流程 3 轮。</li>
+        </ul>
+        <div class="tags"><span>竖屏塔防</span><span>11 关</span><span>免登录试玩</span><span>独立开发 / 自测</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h4>解压捏捏乐 ·「今天，捏爆哪一个」</h4><span class="meta">2026.12</span></div>
+        <span class="tagline">抖音兴趣卡 · 轻互动</span>
+        <p>3 秒看懂、点击即时反馈的解压互动卡：奶油草莓配色，6 款造型，连点可打断重播，3 秒生成可保存分享的结果卡，落地页用图鉴与天数做回访。</p>
+        <ul>
+          <li><b>手感优化：</b>挤压 120ms、回弹 180ms，音效预解码 50ms 内触发，仅保留点击操作。</li>
+          <li>统一 6 款造型的生成规范，适配手机竖屏。</li>
+        </ul>
+        <div class="tags"><span>解压互动</span><span>奶油草莓配色</span><span>结果卡分享</span></div>
+      </article>
+    </div>
+
+    <h3 class="subhead">工具与网站</h3>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><h4>千汐剪辑 QianxiCut · 本地视频生产流水线</h4><span class="meta">2026.12 — 至今</span></div>
+        <span class="tagline">Python + FFmpeg · 批量产出 1080p 成片</span>
+        <p>面向口播短片的本地流水线，串起文案、配音、画面、字幕到成片，批量产出 1080p 成片（单条约 100 秒）。</p>
+        <ul>
+          <li>用 Python + FFmpeg 写抽帧、字幕对齐、批量导出脚本；定位并修复音画不同步、发布版与本地版不一致的问题。</li>
+          <li>沉淀「导出—抽帧自检—人工复核」检查表。</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub 开源仓库 →</a>
+          <a href="#videos">看成片 ↓</a>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section class="work">
-    <div class="workhead">
-      <h2>Codex login guide — 60s preview</h2>
-      <div class="meta"><b>T11 knowledge-beat</b> · 1920×1080 · 30fps · 60s</div>
-    </div>
-    <div class="pair">
-      <div>
-        <img class="thumb" src="codex-tutorial-60s.jpg" alt="Cover frame of the 60s Codex tutorial cut">
-        <video controls preload="metadata" poster="codex-tutorial-60s.jpg" src="codex-tutorial-60s.mp4"></video>
-      </div>
-      <div>
-        <p class="note">The film tackles one frustration: <b>you want Codex but stall at overseas phone verification</b>. It opens with the problem, then runs through what it is, why it blocks you, and how to get through — the steps land in segment seven.</p>
-        <div class="chips">
-          <span class="chip">Problem first</span>
-          <span class="chip">01/07 markers</span>
-          <span class="chip">Two-line subs</span>
-          <span class="chip">No face needed</span>
+      <article class="card">
+        <div class="card-top"><h4>千汐剪辑官网 · 静态站点部署与上线验证</h4><span class="meta">2026.12 — 至今</span></div>
+        <span class="tagline">GitHub Pages · 自定义域名 · HTTPS 与 301 核验</span>
+        <p>独立开发并上线千汐剪辑官网（qianxi.qqc.me），用 GitHub Pages 部署并绑定自定义二级域名，同时在 GitHub 开源剪辑工具仓库。</p>
+        <ul>
+          <li>配置域名 A 记录与 www CNAME，核验 https 返回 200、证书生效、http 与 www 均 301 跳转主域。</li>
+          <li>走查联系表单必填校验与邮件兜底，校对英文文案与 FAQ。</li>
+        </ul>
+        <div class="links">
+          <a href="https://qianxi.qqc.me" target="_blank" rel="noopener">qianxi.qqc.me →</a>
+          <a href="https://github.com/qianxi20/qianxi-site" target="_blank" rel="noopener">GitHub 仓库 →</a>
         </div>
-      </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h4>千汐调度台 · 本机多 AI 客户端协作</h4><span class="meta">2026.12</span></div>
+        <span class="tagline">文件即任务 · 目录即状态</span>
+        <p>把本机几个 AI 客户端接成一班岗：谁空了派给谁，任务数据只留在自己电脑上。</p>
+        <div class="links">
+          <a href="../dispatch/" target="_blank" rel="noopener">了解调度台 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h4>少儿 AI 课件批量生成工具</h4><span class="meta">2026.12</span></div>
+        <span class="tagline">Python + python-pptx · 24 节分龄课件 + PDF</span>
+        <p>用 Python + python-pptx 生成 24 节分龄课件（小学 12 节、初中 12 节），同步导出全册与分课 PDF。</p>
+        <ul>
+          <li>按课堂反馈重排轻量版（每页少字、字号加大、多留白），逐课核对页序、编号、知识点与课程总览一致。</li>
+          <li>课程内容统一放 JSON 数据源，每次生成后核对 24 个课件文件与 PDF 份数一致。</li>
+        </ul>
+        <div class="tags"><span>24 节课件</span><span>小学 / 初中分龄</span><span>批量生成 + 验收</span></div>
+      </article>
     </div>
   </section>
 
-  <section class="work">
-    <div class="workhead">
-      <h2>Same cut — first 10 seconds</h2>
-      <div class="meta"><b>Hook segment</b> · 1920×1080 · 30fps · 10s</div>
+  <!-- ===== 视频成片 ===== -->
+  <section class="cat" data-cat="video" id="videos">
+    <div class="sec-head"><h2>视频成片</h2><small>Video Works</small></div>
+    <p class="lead">千汐剪辑产出的真实成片，原始文件直接放这里，没有二次精修。</p>
+    <div class="video-list">
+      <article class="video-card">
+        <div class="vhead">
+          <h4>WorkBuddy + GPT-6.3 — 国内直连设置教程</h4>
+          <div class="vmeta"><b>知识节拍模板</b> · 1280×720 · 30fps · 43s</div>
+        </div>
+        <div class="vbody">
+          <video controls preload="metadata" poster="workbuddy-gpt63.jpg" src="workbuddy-gpt63.mp4"></video>
+          <p class="vnote">一条安装全流程：<b>不用中转，在国内网络下用上 WorkBuddy 里的 GPT-6.3</b>。从打开国内版 WorkBuddy、在对话里装国际版，到 GitHub 直连登录，再到 QQ 邮箱免费注册、加速兜底与账号套餐限制，全部走了一遍。</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="vhead">
+          <h4>Codex 登录教程 — 60 秒预览</h4>
+          <div class="vmeta"><b>知识节拍模板</b> · 1920×1080 · 30fps · 60s</div>
+        </div>
+        <div class="vbody">
+          <video controls preload="metadata" poster="codex-tutorial-60s.jpg" src="codex-tutorial-60s.mp4"></video>
+          <p class="vnote">只讲一个卡点：<b>想用 Codex 却卡在海外手机验证</b>。先用问题开场，再讲它是什么、为什么卡、怎么过——关键步骤落在第 7 段。</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="vhead">
+          <h4>同一条片 — 前 10 秒</h4>
+          <div class="vmeta"><b>黄金开头段</b> · 1920×1080 · 30fps · 10s</div>
+        </div>
+        <div class="vbody">
+          <video controls preload="metadata" poster="codex-tutorial-10s.jpg" src="codex-tutorial-10s.mp4"></video>
+          <p class="vnote">只保留开头 10 秒，为了验证一件事：<b>钩子有没有在 1.5 秒内成立</b>。这是发布前检查表里的一条——过不了这一条，后面剪得再好也救不回来。</p>
+        </div>
+      </article>
     </div>
-    <img class="thumb" src="codex-tutorial-10s.jpg" alt="Cover frame of the 10s hook segment">
-    <video controls preload="metadata" poster="codex-tutorial-10s.jpg" src="codex-tutorial-10s.mp4"></video>
-    <p class="note">
-      Only the opening ten seconds, kept for one check: <b>does the hook land inside 1.5 seconds</b>. That's item 11 on the preflight list — once a cut fails it, no downstream editing can save it.
-    </p>
   </section>
 
-  <p class="why">
-    One note: the characters, screen captures and copy inside these films are mine. Watch them, share the link — but <b>don't re-cut and republish the footage</b>. For asset licensing, open an issue.
-  </p>
+  <!-- ===== 测试与质量 ===== -->
+  <section class="cat" data-cat="qa">
+    <div class="sec-head"><h2>测试与质量实践</h2><small>Testing &amp; QA</small></div>
+    <p class="lead">不是只写项目介绍，这几个地方有实际的用例、回归和验证记录。</p>
+    <div class="grid">
+      <article class="card">
+        <h4>机制与数值测试</h4>
+        <span class="tagline">《哥布林防线》</span>
+        <ul>
+          <li>拆 <b>6 类玩法机制</b>写功能用例并逐条执行。</li>
+          <li>用等价类与边界值验证 BOSS 血量：第 3 关 2H、第 4–10 关每关 +0.5H、第 11 关起翻倍。</li>
+          <li>电脑与手机各走查 <b>11 关流程 3 轮</b>，覆盖通关、失败、重开与无尽模式。</li>
+        </ul>
+      </article>
 
-  <div class="cta">
-    <a class="btn btn-p" href="../invite/">Bring one person, get a month each</a>
-    <a class="btn btn-g" href="../#opensource">See the open workflow</a>
-  </div>
+      <article class="card">
+        <h4>审核缺陷回归</h4>
+        <span class="tagline">抖音平台审核反馈</span>
+        <ul>
+          <li>逐条修复并回归「交互异常」：<b>通关进不去无尽模式</b>、<b>增援卡不触发 +1</b>、<b>子弹穿门不消失</b>。</li>
+          <li>每个问题按复现步骤 → 根因 → 修复 → 回归验证 → 版本号记录闭环，迭代到 V44 通过平台审核。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h4>上线与一致性验证</h4>
+        <span class="tagline">官网 + 课件工具</span>
+        <ul>
+          <li>核验官网 https 返回 200、证书生效、http 与 www 均 301 跳转主域。</li>
+          <li>逐页检查首页与子页面资源加载，走查联系表单必填校验与邮件兜底。</li>
+          <li>每次生成课件后核对 <b>24 个课件文件、章节编号与 PDF 份数</b>一致。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="row">
+      <span>© 2026 吴荣辉 · 作品集</span>
+      <span><a href="../">简历首页</a> · <a href="https://github.com/qianxi20" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
 </main>
 
-<footer>
-  <div class="row">
-    <span>© 2026 QianxiCut</span>
-    <span>qianxi.qqc.me/works</span>
-  </div>
-</footer>
+<script>
+(function(){
+  var filters = document.querySelectorAll('.filter');
+  var cats = document.querySelectorAll('.cat');
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      cats.forEach(function(sec){
+        sec.hidden = !(f === 'all' || sec.getAttribute('data-cat') === f);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
