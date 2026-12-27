@@ -104,6 +104,15 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
 .hero-side{position:relative;border:1px solid rgba(96,72,48,.16);border-radius:18px;padding:24px 24px 20px;background:#fffaf2;box-shadow:0 22px 50px -34px rgba(112,80,48,.42);overflow:hidden}
 .hero-side::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(191,95,52,.55),rgba(201,160,105,.45),transparent)}
 .hero-side::after{display:none}
+.profile-head{display:flex;align-items:center;gap:16px;padding:2px 0 15px;margin-bottom:2px;border-bottom:1px solid var(--line-soft)}
+.side-photo{position:relative;width:108px;height:108px;flex:0 0 108px;border-radius:20px;overflow:hidden;border:1px solid rgba(96,72,48,.18);background:#f3e7d3;box-shadow:0 16px 30px -20px rgba(112,80,48,.6)}
+.side-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.side-photo::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,250,242,.45);pointer-events:none}
+.profile-meta{min-width:0}
+.profile-meta strong{display:block;font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.profile-meta .pm-role{display:block;margin-top:5px;font-size:13px;font-weight:650;color:var(--body);letter-spacing:.02em}
+.profile-meta .pm-tag{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:1.1px;color:var(--lime);border:1px solid rgba(201,107,59,.32);background:rgba(255,247,236,.82);border-radius:999px;padding:3px 9px}
+.profile-meta .pm-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
 .side-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--muted)}
 .side-head .online{color:var(--lime);display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .side-head .online::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
@@ -276,7 +285,7 @@ html.js .reveal.in{opacity:1;transform:none}
 @media print{
   @page{size:A4;margin:12mm 13mm}
   html,body{background:#fff!important;color:#111827!important;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif!important;font-size:10px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sky,.aurora,#bg,.cursor-glow,.vignette,header,.ticker-section,.cta,.contact-side,.no-print,.sec-watermark{display:none!important}
+  .sky,.aurora,#bg,.cursor-glow,.vignette,header,.ticker-section,.cta,.contact-side,.no-print,.sec-watermark,.profile-head{display:none!important}
   .section::after,.contact::after,.entries::before,.contact-inner::before{display:none!important}
   main{max-width:none!important;margin:0!important;padding:0!important}
   .print-head{display:flex!important;justify-content:space-between;align-items:center;font-size:8.5px;letter-spacing:.08em;color:#6b7280;border-bottom:1.5px solid #111827;padding-bottom:4px;margin-bottom:8px}
@@ -401,6 +410,14 @@ html.js .reveal.in{opacity:1;transform:none}
     </div>
 
     <aside class="hero-side" aria-label="联系方式与关键数字">
+      <div class="profile-head">
+        <figure class="side-photo"><img src="assets/avatar-qianxi.jpg" alt="千汐的个人照片" width="900" height="900" loading="eager" decoding="async"></figure>
+        <div class="profile-meta">
+          <strong>千汐</strong>
+          <span class="pm-role">软件测试工程师</span>
+          <span class="pm-tag">福州 · 可即时到岗</span>
+        </div>
+      </div>
       <div class="side-head"><span>PROFILE / 01</span><span class="online">AVAILABLE</span></div>
       <dl class="side-list">
         <div class="side-row">
