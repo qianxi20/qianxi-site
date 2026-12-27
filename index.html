@@ -1,319 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QianxiCut — One sentence in, one finished cut out</title>
-<meta name="description" content="Editing automation for AI short-form creators. Hand it a topic or a reference video, get a draft project ready to open and keep editing. 面向 AI 短视频创作者的剪辑自动化。">
-<meta property="og:title" content="QianxiCut — One sentence in, one finished cut out">
-<meta property="og:description" content="Hand it a topic or a reference video, get a draft project ready to open and keep editing.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1210'/%3E%3Cpath d='M11 9l11 7-11 7z' fill='%2334e2a1'/%3E%3C/svg%3E">
+<title>吴荣辉 — 软件测试工程师 · 独立开发者</title>
+<meta name="description" content="吴荣辉的个人简历：软件测试工程师，从 0 到 1 独立做过 4 个落地项目，2 个公网可访问网站。功能测试、缺陷闭环、回归验证与 AI 辅助开发。">
+<meta property="og:title" content="吴荣辉 — 软件测试工程师 · 独立开发者">
+<meta property="og:description" content="4 个独立落地项目，2 个公网可访问网站。软件测试工程师求职 + 千汐系列工具与剪辑接单。">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3E%E5%90%B4%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#070b0a;
-    --panel:rgba(255,255,255,.035);
-    --line:rgba(255,255,255,.09);
-    --txt:#e8f0ed;
-    --dim:#8fa39c;
-    --zh:#6c7f79;
-    --mint:#34e2a1;
-    --mint-dim:rgba(52,226,161,.14);
-    --radius:16px;
+    --bg:#f6f7f9;
+    --paper:#ffffff;
+    --ink:#111827;
+    --body:#374151;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --accent:#1d4ed8;
+    --accent-soft:#eff4ff;
+    --radius:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
   }
-  /* 中文补充行：小一号、灰一档，不抢主句 */
-  .zh{display:block;margin-top:7px;font-size:13px;line-height:1.72;color:var(--zh);font-weight:400;letter-spacing:0}
-  .glow{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(680px 420px at 18% -8%, rgba(52,226,161,.16), transparent 65%),
-      radial-gradient(760px 500px at 92% 8%, rgba(46,124,255,.10), transparent 68%);
-  }
-  .grid-bg{
-    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
-    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(circle at 50% 0%,#000 20%,transparent 78%);
-    -webkit-mask-image:radial-gradient(circle at 50% 0%,#000 20%,transparent 78%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 
-  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
-    background:rgba(7,11,10,.72);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1080px;margin:0 auto;padding:0 24px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;text-decoration:none;color:var(--txt)}
-  .brand svg{flex:0 0 auto}
-  .brand small{color:var(--dim);font-weight:500;letter-spacing:1.5px;font-size:11px}
+  /* ===== 顶部导航 ===== */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15.5px}
+  .brand:hover{text-decoration:none}
+  .brand i{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+  .brand small{color:var(--muted);font-weight:500;font-size:12px;margin-left:2px}
   .navlinks{display:flex;align-items:center;gap:24px;font-size:14px}
-  .navlinks a{color:var(--dim);text-decoration:none;transition:color .2s}
-  .navlinks a:hover{color:var(--mint)}
-  .navlinks a b{display:block;font-weight:400;font-size:11px;color:#5d6f69;letter-spacing:0;line-height:1.5}
-  @media(max-width:820px){.navlinks{gap:13px;font-size:11.5px}.navlinks a b{display:none}nav{padding:11px 0}}
+  .navlinks a{color:var(--body)}
+  .navlinks a:hover{color:var(--accent);text-decoration:none}
+  .navlinks .navbtn{background:var(--ink);color:#fff;padding:7px 14px;border-radius:8px;font-weight:600}
+  .navlinks .navbtn:hover{background:var(--accent);color:#fff}
+  @media(max-width:760px){.navlinks a:not(.navbtn){display:none}}
 
-  .hero{padding:92px 0 64px;text-align:left}
-  .pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint);
-    background:var(--mint-dim);border:1px solid rgba(52,226,161,.28);border-radius:999px;padding:6px 14px;letter-spacing:.4px}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-  h1{font-size:clamp(34px,5.2vw,60px);line-height:1.14;font-weight:800;letter-spacing:-1.6px;margin:22px 0 0}
-  h1 em{font-style:normal;color:var(--mint);position:relative}
-  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(52,226,161,.18);border-radius:3px;z-index:-1}
-  h1 .zh{font-size:clamp(15px,1.7vw,18px);margin-top:16px;color:var(--dim);letter-spacing:0;line-height:1.6}
-  .sub{color:var(--dim);font-size:clamp(15px,1.6vw,17.5px);max-width:660px;margin-top:22px}
-  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;
-    font-size:14.5px;font-weight:600;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s}
-  .btn-primary{background:var(--mint);color:#04120c;box-shadow:0 8px 26px rgba(52,226,161,.26)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(52,226,161,.36)}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
-  .btn-ghost:hover{border-color:rgba(52,226,161,.45);color:var(--mint)}
+  /* ===== 首屏 ===== */
+  .hero{display:grid;grid-template-columns:1.45fr .9fr;gap:22px;padding:56px 0 10px;align-items:start}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}}
+  .name{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.5px;line-height:1.2}
+  .role{margin-top:10px;font-size:16px;color:var(--accent);font-weight:600;letter-spacing:.3px}
+  .summary{margin-top:18px;color:var(--body);font-size:15.5px;max-width:600px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:13px;color:var(--body);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-family:inherit}
+  .btn:hover{text-decoration:none;border-color:#cbd5e1}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:#1a44bf;border-color:#1a44bf}
+  .vcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px}
+  .vcard h2{font-size:13px;letter-spacing:1.6px;color:var(--muted);font-weight:600;margin-bottom:12px}
+  .vcard dl{display:grid;grid-template-columns:76px 1fr;row-gap:9px;column-gap:8px;font-size:14px}
+  .vcard dt{color:var(--muted)}
+  .vcard dd{color:var(--ink);word-break:break-all}
+  .vcard .sep{height:1px;background:var(--line);margin:15px 0 14px}
+  .vcard .mail a{font-weight:600}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:52px 0 0}
-  .stat{background:#080d0c;padding:20px 18px}
-  .stat b{display:block;font-size:16px;letter-spacing:.1px;line-height:1.35}
-  .stat span{color:var(--dim);font-size:12.5px}
-  .stat .zh{font-size:12px;margin-top:4px}
-  @media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}}
+  /* ===== 数据条 ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+  .stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.3px;color:var(--ink);line-height:1.3}
+  .stat span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 
-  section{padding:82px 0}
-  .eyebrow{color:var(--mint);font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600}
-  h2{font-size:clamp(25px,3.4vw,36px);line-height:1.28;letter-spacing:-.8px;margin:12px 0 14px;font-weight:750}
-  h2 .zh{font-size:14px;margin-top:10px}
-  .lead{color:var(--dim);max-width:660px;font-size:15.5px}
+  /* ===== 通用区块 ===== */
+  section{padding:52px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(20px,2.6vw,25px);font-weight:750;letter-spacing:-.2px}
+  .sec-head small{font-size:11.5px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase;font-weight:600}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:18px}
 
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-  @media(max-width:760px){.cards{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
-    transition:border-color .22s,transform .22s,background .22s;position:relative;overflow:hidden}
-  .card:hover{border-color:rgba(52,226,161,.34);transform:translateY(-3px);background:rgba(255,255,255,.05)}
-  .card .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
-    background:var(--mint-dim);border:1px solid rgba(52,226,161,.24);margin-bottom:16px}
-  .card h3{font-size:16.5px;margin-bottom:8px;letter-spacing:.1px}
-  .card p{color:var(--dim);font-size:14px}
-  .card .zh{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.07)}
+  /* ===== 项目 ===== */
+  .jobs{display:flex;flex-direction:column;gap:14px}
+  .job{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;break-inside:avoid}
+  .job-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+  .job h3{font-size:17.5px;font-weight:700;letter-spacing:.1px}
+  .job .meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .job .tagline{display:inline-block;margin-top:7px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px}
+  .job p{color:var(--body);font-size:14.5px;margin-top:11px}
+  .job p b{color:var(--ink);font-weight:600}
+  .job ul{margin:9px 0 0 18px;color:var(--body);font-size:14.5px}
+  .job li{margin-top:5px}
+  .job li b{color:var(--ink);font-weight:600}
+  .job .links{margin-top:12px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 16px}
 
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
-  @media(max-width:820px){.steps{grid-template-columns:1fr}}
-  .step{border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;background:linear-gradient(180deg,rgba(52,226,161,.05),transparent 60%)}
-  .step::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--mint);
-    font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:12px}
-  .step h3{font-size:16px;margin-bottom:8px}
-  .step p{color:var(--dim);font-size:14px}
-  .step .zh{margin-top:9px}
+  /* ===== 技能 ===== */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.skills{grid-template-columns:1fr}}
+  .skill{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px 20px;break-inside:avoid}
+  .skill h3{font-size:15px;font-weight:700;margin-bottom:9px}
+  .skill h3 span{font-weight:500;font-size:11.5px;color:var(--muted);margin-left:6px;letter-spacing:1px}
+  .skill p{font-size:13.5px;color:var(--body);margin-top:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tags span{font-size:12.5px;color:var(--body);background:#f3f4f6;border-radius:6px;padding:3px 9px}
 
-  .faq{margin-top:40px;border-top:1px solid var(--line)}
-  details{border-bottom:1px solid var(--line);padding:20px 4px}
-  summary{cursor:pointer;font-size:15.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--mint);font-weight:400}
-  details[open] summary::after{content:"–"}
-  details p{color:var(--dim);font-size:14.5px;margin-top:12px;max-width:800px}
-  details .zh{margin-top:9px}
+  /* ===== 作品与接单 ===== */
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.offers{grid-template-columns:1fr}}
+  .offer{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:8px;break-inside:avoid}
+  .offer h3{font-size:16px;font-weight:700}
+  .offer .sub{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  .offer p{font-size:13.5px;color:var(--body);flex:1}
+  .offer .go{font-size:13.5px;font-weight:600}
 
-  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--dim);font-size:13px}
-  footer .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-  footer a{color:var(--dim);text-decoration:none}
-  footer a:hover{color:var(--mint)}
+  /* ===== 联系 ===== */
+  .contact{margin-top:52px;background:var(--ink);color:#fff;border-radius:16px;padding:30px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;break-inside:avoid}
+  .contact h2{font-size:21px;font-weight:750;letter-spacing:-.2px}
+  .contact p{color:#c7ccd6;font-size:14px;margin-top:5px}
+  .contact .ways{display:flex;flex-wrap:wrap;gap:10px}
+  .contact .ways a{padding:10px 16px;border-radius:9px;font-size:13.5px;font-weight:600;text-decoration:none;background:#fff;color:var(--ink)}
+  .contact .ways a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32)}
+  .contact .ways a:hover{text-decoration:none;opacity:.9}
+
+  footer{padding:30px 0 44px;color:var(--muted);font-size:12.5px}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+  footer a{color:var(--muted)}
+
+  /* ===== 打印 / 存为 PDF ===== */
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff;font-size:12.5px}
+    header,.cta,.contact .ways,.no-print{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .hero{padding:0 0 6px!important;grid-template-columns:1.4fr .9fr;gap:14px}
+    .name{font-size:30px}
+    .summary{font-size:12.5px;margin-top:10px}
+    .vcard,.stat,.job,.skill,.offer{border-color:#d1d5db}
+    .vcard{padding:12px 14px}
+    .vcard dl{font-size:11.5px;row-gap:5px}
+    .stats{margin-top:14px;gap:8px}
+    .stat{padding:9px 11px}
+    .stat b{font-size:17px}
+    section{padding-top:18px}
+    .sec-head h2{font-size:17px}
+    .lead{margin-bottom:8px}
+    .job{padding:12px 14px;break-inside:avoid}
+    .job h3{font-size:14.5px}
+    .job p,.job ul{font-size:11.8px}
+    .skills{gap:8px}.skill{padding:10px 12px}.skill p{font-size:11.8px}.tags span{font-size:11px;padding:2px 6px}
+    .offers{grid-template-columns:repeat(3,1fr);gap:8px}.offer{padding:10px 12px}.offer p{font-size:11.5px}
+    .contact{margin-top:18px;background:#fff;color:var(--ink);border:1px solid #d1d5db;padding:14px 16px}
+    .contact p{color:var(--body)}
+    footer{padding:14px 0 0}
+    a{color:var(--ink)}
+  }
 </style>
 </head>
 <body>
-<div class="glow"></div>
-<div class="grid-bg"></div>
 
 <header>
-  <nav>
-    <a class="brand" href="./">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="rgba(52,226,161,.12)" stroke="rgba(52,226,161,.35)"/>
-        <path d="M11 9l11 7-11 7z" fill="#34e2a1"/>
-      </svg>
-      <span>QianxiCut<br><small>千汐剪辑</small></span>
-    </a>
-    <div class="navlinks">
-      <a href="#feature">Features<b>功能</b></a>
-      <a href="#flow">Workflow<b>流程</b></a>
-      <a href="#opensource">Open source<b>开源</b></a>
-      <a href="works/">Works<b>作品</b></a>
-      <a href="pricing/">Pricing<b>定价</b></a>
-      <a href="#faq">FAQ<b>常见问题</b></a>
-    </div>
-  </nav>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><i>吴</i>吴荣辉<small>个人简历</small></a>
+      <div class="navlinks">
+        <a href="#projects">项目经历</a>
+        <a href="#skills">技能</a>
+        <a href="#works">作品与接单</a>
+        <a href="#contact">联系</a>
+        <a class="navbtn" href="works/">作品集 →</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <span class="pill"><span class="dot"></span>Editing automation for AI short-form creators</span>
-    <h1>One sentence in.<br>One <em>finished cut</em> out.
-      <span class="zh">给一句话，拿回一条成片。</span>
-    </h1>
-    <p class="sub">
-      QianxiCut lays out the topic, shot list, footage, subtitles, levels and track order, then hands you a draft project that opens straight in your editor. You never touch a script — you open the project and keep cutting.
-      <span class="zh">千汐剪辑把选题、分镜、素材、字幕、音量、轨道全部排好，直接产出一个能打开的草稿工程。你不用碰脚本，打开就能接着改。</span>
-    </p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#flow">See how it works
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="#faq">Common questions</a>
+<main class="wrap" id="top">
+
+  <!-- ===== 首屏：个人信息 ===== -->
+  <section class="hero">
+    <div>
+      <h1 class="name">吴荣辉</h1>
+      <div class="role">软件测试工程师 · 独立开发者</div>
+      <p class="summary">从 0 到 1 独立做过 4 个落地项目的实践型求职者：写代码、自测、部署上线都自己来，其中包括 2 个公网可访问的网站。会拆需求、写功能用例、复现缺陷并跟到关闭；能用 Python 写脚本做规则校验和数据核对，了解 SQL、Postman、Chrome DevTools 的基本用法。求职软件测试工程师，希望 1 年内独立负责一个模块的测试。</p>
+      <div class="chips">
+        <span class="chip">📍 福州</span>
+        <span class="chip">可接受驻场与加班</span>
+        <span class="chip">意向岗位：软件测试工程师</span>
+        <span class="chip">可即时到岗</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">联系我</a>
+        <a class="btn" href="works/">查看作品集</a>
+        <button class="btn" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+      </div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>$29 once, forever</b><span>Perpetual commercial license</span><span class="zh">$29 买断，永久可商用（国内 ¥199）</span></div>
-      <div class="stat"><b>Preflight check</b><span>Missing deps, named up front</span><span class="zh">环境预检，缺什么先告诉你</span></div>
-      <div class="stat"><b>Draft, not a render</b><span>Drop it in and edit</span><span class="zh">草稿直出，拖进去就能用</span></div>
-      <div class="stat"><b>Weekly updates</b><span>Templates keep coming</span><span class="zh">按周更新，模板持续加</span></div>
-    </div>
+    <aside class="vcard">
+      <h2>联系方式</h2>
+      <dl>
+        <dt>手机</dt><dd><a href="tel:13036399791">130 3639 9791</a></dd>
+        <dt>邮箱</dt><dd class="mail"><a href="mailto:13036399791@163.com">13036399791@163.com</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/qianxi20" target="_blank" rel="noopener">github.com/qianxi20</a></dd>
+        <dt>官网</dt><dd><a href="https://qianxi.qqc.me">qianxi.qqc.me</a></dd>
+      </dl>
+      <div class="sep"></div>
+      <dl>
+        <dt>方向</dt><dd>功能测试 / 回归测试 / 兼容性走查</dd>
+        <dt>加分项</dt><dd>Python 脚本 · 静态站点部署 · AI 协作开发</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>4 个</b><span>独立落地项目（开发 + 自测 + 上线）</span></div>
+    <div class="stat"><b>2 个</b><span>公网可访问网站在线运行</span></div>
+    <div class="stat"><b>V44</b><span>小游戏迭代版本，通过平台审核</span></div>
+    <div class="stat"><b>24 节</b><span>分龄少儿 AI 课件批量生成</span></div>
   </div>
 
-  <section id="feature">
-    <div class="eyebrow">Capabilities</div>
-    <h2>The half that isn't creative
-      <span class="zh">它替你做的，是重复劳动</span>
-    </h2>
-    <p class="lead">The slow part of editing was never the idea. It's dragging clips, syncing subtitles, riding levels. QianxiCut does that pass for you, first.</p>
+  <!-- ===== 项目经历 ===== -->
+  <section id="projects">
+    <div class="sec-head"><h2>项目经历</h2><small>Project Experience</small></div>
+    <p class="lead">4 个项目均为独立完成：从需求拆分、编码实现、自测走查到上线验证。</p>
 
-    <div class="cards">
-      <article class="card">
-        <div class="ico">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#34e2a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="jobs">
+
+      <article class="job">
+        <div class="job-top">
+          <h3>《哥布林防线》竖屏塔防小游戏</h3>
+          <span class="meta">独立开发 / 自测 · 2026.12 — 至今</span>
         </div>
-        <h3>From a single sentence</h3>
-        <p>Name a topic, or drop in a video you want to match. Branching questions narrow the direction, then it builds the asset bundle.</p>
-        <span class="zh">给一个主题，或丢一条参考视频，按分岔问答收敛方向，最终产出成片素材包。</span>
+        <span class="tagline">抖音兴趣卡（OpenCard）· 免登录试玩 · V44 通过审核</span>
+        <p><b>项目概况：</b>独立完成 11 关竖版塔防小游戏的设计、开发、自测与上线，以抖音兴趣卡形式供用户免登录试玩，迭代到 V44 版本通过平台审核。</p>
+        <ul>
+          <li><b>测试与缺陷：</b>拆 6 类机制写功能用例并逐条执行，按等价类与边界值验证 BOSS 血量（第 3 关 2H、第 4–10 关每关 +0.5H、第 11 关起翻倍）。</li>
+          <li>逐条修复并回归平台审核反馈的「交互异常」，覆盖通关进不去无尽模式、增援卡不触发 +1、子弹穿门不消失等问题；电脑与手机各走查 11 关流程 3 轮。</li>
+        </ul>
       </article>
-      <article class="card">
-        <div class="ico">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2.5" stroke="#34e2a1" stroke-width="1.6"/><path d="M7 8h6M7 11.5h4" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round"/></svg>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>千汐剪辑 · 本地视频生产流水线</h3>
+          <span class="meta">独立开发 · 2026.12 — 至今</span>
         </div>
-        <h3>A draft you open, not a file you rebuild</h3>
-        <p>Subtitle styles, levels and track relationships are already set inside the package. Unzip it into your draft folder and you're looking at a half-finished edit.</p>
-        <span class="zh">字幕样式、音量、轨道关系都在包里排好，解压拖进草稿目录，打开就是半成品。</span>
-      </article>
-      <article class="card">
-        <div class="ico">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2.8l6 2.6v4.3c0 3.6-2.4 6.3-6 7.5-3.6-1.2-6-3.9-6-7.5V5.4l6-2.6z" stroke="#34e2a1" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="tagline">Python + FFmpeg · 批量产出 1080p 成片</span>
+        <p><b>项目概况：</b>面向口播短片的本地流水线，串起文案、配音、画面、字幕到成片，批量产出 1080p 成片（单条约 100 秒）。</p>
+        <ul>
+          <li><b>自动化与排查：</b>用 Python + FFmpeg 写抽帧、字幕对齐、批量导出脚本，大幅缩短单条产片的手工操作时间；定位并修复音画不同步、发布版与本地版不一致的问题。</li>
+          <li>沉淀「导出—抽帧自检—人工复核」检查表；本机部署 Ollama、DeepTutor 等开源工具并配快捷启动。</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub 开源仓库 qianxi20/qianxi-cut →</a>
+          <a href="works/">看成片 →</a>
         </div>
-        <h3>Perpetual, and for business</h3>
-        <p>The license never expires and covers paid client work. What it doesn't cover is passing the package on to someone else.</p>
-        <span class="zh">授权永久有效，接客户单、做商单都能用，不绑机器也不收年费；唯一不能做的是把包转手给别人。</span>
       </article>
-      <article class="card">
-        <div class="ico">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3.5 10a6.5 6.5 0 0 1 11-4.7M16.5 10a6.5 6.5 0 0 1-11 4.7" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round"/><path d="M14.2 2.6v3h-3M5.8 17.4v-3h3" stroke="#34e2a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>千汐剪辑官网 / 海外接单站</h3>
+          <span class="meta">独立开发 · 2026.12 — 至今</span>
         </div>
-        <h3>Preflight, not stack traces</h3>
-        <p>Before the first run it checks dependencies and environment, then tells you what to install. No guessing at error messages.</p>
-        <span class="zh">开跑前先自检依赖与运行环境，缺什么直接说，不用对着报错猜。</span>
+        <span class="tagline">GitHub Pages · 自定义域名 · HTTPS 与 301 核验</span>
+        <p><b>项目概况：</b>独立开发并上线千汐剪辑官网（qianxi.qqc.me）与海外代购接单站（gift.qqc.me），用 GitHub Pages 部署并绑定自定义二级域名；同时在 GitHub 开源剪辑工具仓库 qianxi20/qianxi-cut。</p>
+        <ul>
+          <li><b>上线验证：</b>配置域名 A 记录与 www CNAME，核验 https 返回 200、证书生效、http 与 www 均 301 跳转主域；逐页检查首页、/works/、/invite/ 的图片与视频加载。</li>
+          <li>走查找货表单必填校验与邮件兜底，接入 Tawk.to 在线客服，校对英文文案与 FAQ。</li>
+        </ul>
+        <div class="links">
+          <a href="https://qianxi.qqc.me" target="_blank" rel="noopener">qianxi.qqc.me →</a>
+          <a href="https://gift.qqc.me" target="_blank" rel="noopener">gift.qqc.me →</a>
+          <a href="https://github.com/qianxi20/qianxi-site" target="_blank" rel="noopener">GitHub 仓库 →</a>
+        </div>
       </article>
+
+      <article class="job">
+        <div class="job-top">
+          <h3>少儿 AI 课件批量生成工具</h3>
+          <span class="meta">独立开发 · 2026.12</span>
+        </div>
+        <span class="tagline">Python + python-pptx · 24 节分龄课件 + PDF</span>
+        <p><b>项目概况：</b>用 Python + python-pptx 生成 24 节分龄课件（小学 12 节、初中 12 节），同步导出全册与分课 PDF。</p>
+        <ul>
+          <li><b>版本验收：</b>按课堂反馈重排轻量版（每页少字、字号加大、多留白），逐课核对页序、编号、知识点与课程总览一致。</li>
+          <li>课程内容统一放 JSON 数据源，每次生成后核对 24 个课件文件、章节编号与 PDF 份数一致。</li>
+        </ul>
+      </article>
+
     </div>
   </section>
 
-  <section id="flow">
-    <div class="eyebrow">Workflow</div>
-    <h2>Three choices, idea to editable timeline
-      <span class="zh">三步，从想法到可剪的工程</span>
-    </h2>
-    <p class="lead">No code. No ffmpeg flags. You make exactly three decisions, the rest is already laid out.</p>
-
-    <div class="steps">
-      <div class="step">
-        <h3>Set the direction</h3>
-        <p>Name the topic, or hand it a video you want to match. Style, length and pace are locked in here.</p>
-        <span class="zh">说清主题，或直接给一条想参考的视频。风格、时长、语速在这里定下来。</span>
+  <!-- ===== 技能 ===== -->
+  <section id="skills">
+    <div class="sec-head"><h2>技能与资质</h2><small>Skills</small></div>
+    <p class="lead">测试为主，工程和部署是自测自验练出来的。</p>
+    <div class="skills">
+      <div class="skill">
+        <h3>测试技能<span>TESTING</span></h3>
+        <div class="tags">
+          <span>功能测试用例设计</span><span>等价类</span><span>边界值</span><span>缺陷报告撰写</span><span>复现步骤 / 严重程度 / 影响范围</span><span>回归测试</span><span>兼容性走查</span>
+        </div>
+        <p>正在补：接口测试（Postman）与性能测试基础。</p>
       </div>
-      <div class="step">
-        <h3>Answer the branches</h3>
-        <p>Whatever is vague gets split into a few either-or questions. Pick your way through and the plan converges.</p>
-        <span class="zh">模糊的地方拆成几个分岔问题，你在对话里选完，方案就收敛了。</span>
+      <div class="skill">
+        <h3>工具与语言<span>TOOLS</span></h3>
+        <div class="tags">
+          <span>Python 脚本</span><span>SQL（增删改查，自学中）</span><span>Chrome DevTools</span><span>Git 基础</span><span>Linux 常用命令</span><span>FFmpeg</span><span>Excel</span><span>Xmind</span>
+        </div>
       </div>
-      <div class="step">
-        <h3>Open the project</h3>
-        <p>Take the draft package, unzip it into your draft folder. Subtitles, levels and tracks are in place — export when you're happy.</p>
-        <span class="zh">拿到草稿包，解压拖进草稿目录，字幕、音量、轨道已经就位，改完即可导出。</span>
+      <div class="skill">
+        <h3>部署与验证<span>DEPLOY</span></h3>
+        <div class="tags">
+          <span>GitHub Pages 静态站点部署</span><span>域名解析（A 记录 / CNAME）</span><span>HTTPS 与 301 跳转核验</span><span>表单与客服组件走查</span>
+        </div>
+      </div>
+      <div class="skill">
+        <h3>AI 协作<span>AI WORKFLOW</span></h3>
+        <div class="tags">
+          <span>用 AI 读报错日志</span><span>生成测试数据</span><span>生成脚本草稿</span><span>逐条复核后采用</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="opensource">
-    <div class="eyebrow">Open Source</div>
-    <h2>The workflow spec is open — CC BY-NC-SA 4.0
-      <span class="zh">工作流已开源，禁止商用</span>
-    </h2>
-    <p class="lead">
-      The whole editing workflow is published on GitHub in English and Chinese: intake questions, channel choice, style lock, the six-step follow-along, an eight-stage pipeline, 18 hard rules and 12 checks, and 7 validated templates. Commercial use is not permitted; the packaged build and its commercial license stay private.
-      <span class="zh">整套剪辑流程规范已公开在 GitHub，中英双语：接单三问、通道选择、风格保单、照剪六步、八步编排流水线、18 条禁忌与 12 项体检、7 套已验证模板。免费版禁止商用；打包版和它的商用授权只留在私有版。</span>
-    </p>
-    <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">Read it on GitHub
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/qianxi20/qianxi-cut/releases" target="_blank" rel="noopener">Download v1.11.0</a>
+  <!-- ===== 作品与接单 ===== -->
+  <section id="works">
+    <div class="sec-head"><h2>作品与接单</h2><small>Works &amp; Services</small></div>
+    <p class="lead">除了求职，我也在用自己的工具接单：AI 短视频剪辑工具、本机多 AI 客户端协作工具，以及海外代购报价站。</p>
+    <div class="offers">
+      <article class="offer">
+        <h3>千汐剪辑</h3>
+        <span class="sub">QIANXI CUT · ¥199 / $29 一次买断</span>
+        <p>给一句话或一条参考视频，拿回一个能直接打开的剪辑草稿工程，字幕、音量、轨道已经排好。</p>
+        <a class="go" href="pricing/" target="_blank" rel="noopener">查看介绍与报价 →</a>
+      </article>
+      <article class="offer">
+        <h3>千汐调度台</h3>
+        <span class="sub">DISPATCH BOARD · 本机协作</span>
+        <p>把本机几个 AI 客户端接成一班岗：文件即任务、目录即状态，谁空了派给谁，任务数据只留在自己电脑上。</p>
+        <a class="go" href="dispatch/">了解调度台 →</a>
+      </article>
+      <article class="offer">
+        <h3>成片作品 &amp; 接单站</h3>
+        <span class="sub">WORKS · GIFT</span>
+        <p>看千汐剪辑产出的成片（含封面与过程说明），以及海外代购报价接单站。</p>
+        <a class="go" href="works/">浏览作品集 →</a>
+      </article>
     </div>
-    <p class="lead" style="margin-top:22px">
-      The open build means installing Node and FFmpeg and wiring up the renderer yourself. If you'd rather open a project and start cutting, that's the <b>Pro license</b>.
-      <a href="pricing/" style="color:var(--mint);text-decoration:none">See pricing →</a>
-      <span class="zh">开源版要自己装 Node、FFmpeg、接渲染，出问题自己查。想装好就能用、带永久商用授权与周更模板的，用 Pro 商用授权版。</span>
-    </p>
   </section>
 
-  <section id="faq">
-    <div class="eyebrow">FAQ</div>
-    <h2>What people ask before buying
-      <span class="zh">买之前常问的</span>
-    </h2>
-    <div class="faq">
-      <details open>
-        <summary>Do I need to know editing or write code?</summary>
-        <p>Neither. The tool handles track layout and subtitles; you decide whether the cut is any good. Basic familiarity with your editor is enough to fine-tune the result.
-          <span class="zh">都不需要。工具负责排轨道和字幕，你负责判断好不好看。</span>
-        </p>
-      </details>
-      <details>
-        <summary>Do I get a video, or a project file?</summary>
-        <p>An editable draft project plus the source assets. Export it as-is to publish, or keep editing — nothing is flattened or locked.
-          <span class="zh">是可继续编辑的草稿工程，附成片素材。想直接发布就导出，想改就接着改。</span>
-        </p>
-      </details>
-      <details>
-        <summary>How does the license work?</summary>
-        <p>$29 once, and it never expires — ¥199 if you're paying from mainland China. It's a commercial license: cut for clients, charge for the work, keep doing it for as long as you like. No machine binding, no key to type in, no renewal. The one thing it doesn't allow is passing the package on to someone else.
-          <span class="zh">$29 一次买断，永久有效，国内 ¥199。这是商用授权：可以给客户交付、可以收费、做多久都行。不绑机器、不用填激活码、不用续费。唯一的限制是不能把包转给别人。</span>
-        </p>
-      </details>
-      <details>
-        <summary>Does this work with CapCut?</summary>
-        <p>The draft package follows the Jianying project structure — Jianying is the Chinese edition of CapCut. Importing it straight into international CapCut is not verified yet, so if that's your setup, email first and I'll tell you exactly what works.
-          <span class="zh">草稿包按剪映（CapCut 中文版）的工程结构生成。直接导入国际版 CapCut 还没验证过，如果你是国际版，建议先邮件问一句。</span>
-        </p>
-      </details>
-      <details>
-        <summary>What hardware do I need?</summary>
-        <p>Anything that comfortably runs your editor. The first launch runs a preflight check and lists anything missing.
-          <span class="zh">能正常跑剪辑软件的机器基本都能跑。首次启动会做一次环境预检，缺什么会直接列出来。</span>
-        </p>
-      </details>
+  <!-- ===== 联系 ===== -->
+  <section id="contact" style="padding-top:0">
+    <div class="contact">
+      <div>
+        <h2>想聊聊岗位或合作？</h2>
+        <p>软件测试岗（福州，可驻场 / 加班）或剪辑工具、短视频、站点相关合作，都可以直接联系我。</p>
+      </div>
+      <div class="ways">
+        <a href="mailto:13036399791@163.com">发邮件</a>
+        <a class="ghost" href="tel:13036399791">打电话 130 3639 9791</a>
+        <a class="ghost" href="https://github.com/qianxi20" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 QianxiCut 千汐剪辑 · qianxi.qqc.me</span>
-      <span><a href="pricing/">Pricing</a> · <a href="https://github.com/qianxi20/qianxi-cut" target="_blank" rel="noopener">GitHub</a> · <a href="https://afdian.com/a/qianxicut" target="_blank" rel="noopener">爱发电</a> · <a href="invite/">邀请活动</a></span>
+      <span>© 2026 吴荣辉 · 个人简历</span>
+      <span>
+        <a href="works/">作品集</a> ·
+        <a href="pricing/">千汐剪辑报价</a> ·
+        <a href="dispatch/">千汐调度台</a> ·
+        <a href="https://gift.qqc.me" target="_blank" rel="noopener">海外接单站</a>
+      </span>
     </div>
   </div>
 </footer>
+
 </body>
 </html>
