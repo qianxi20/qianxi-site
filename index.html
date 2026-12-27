@@ -113,6 +113,36 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
 .profile-meta .pm-role{display:block;margin-top:5px;font-size:13px;font-weight:650;color:var(--body);letter-spacing:.02em}
 .profile-meta .pm-tag{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:1.1px;color:var(--lime);border:1px solid rgba(201,107,59,.32);background:rgba(255,247,236,.82);border-radius:999px;padding:3px 9px}
 .profile-meta .pm-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.side-photo.locked{background:linear-gradient(150deg,#f7ead8,#eddcc4);border-style:dashed;border-color:rgba(96,72,48,.28);box-shadow:none}
+.side-photo.locked img{display:none}
+.side-photo.locked::after{display:none}
+.side-photo:not(.locked) .photo-lock{display:none}
+.photo-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--muted);font-size:10.5px;line-height:1.35;padding:6px;width:100%;height:100%}
+.photo-lock b{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--lime);font-weight:700}
+.access-gate{margin:12px 0 2px;border:1px dashed rgba(191,95,52,.32);border-radius:12px;padding:12px 13px;background:rgba(255,247,236,.66)}
+.ag-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ag-title{font-size:12.5px;font-weight:750;color:var(--ink)}
+.ag-state{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--lime);border:1px solid rgba(201,107,59,.3);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.ag-relock{display:none;border:0;background:none;padding:0;font-family:var(--mono);font-size:10px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.ag-relock:hover{color:var(--lime)}
+.ag-desc{margin-top:5px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.ag-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.ag-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(96,72,48,.24);background:#fffaf2;color:var(--ink);font-family:inherit;transition:all .2s}
+.ag-btn:hover{border-color:var(--lime);color:var(--lime)}
+.ag-btn.primary{background:var(--lime);border-color:var(--lime);color:#fffaf4;box-shadow:0 10px 18px -12px rgba(160,80,40,.55)}
+.ag-btn.primary:hover{color:#fffaf4;filter:brightness(1.05)}
+.ag-form{display:flex;gap:6px;margin-top:9px}
+.ag-form[hidden]{display:none}
+.ag-form input{flex:1;min-width:0;height:34px;border:1px solid rgba(96,72,48,.26);border-radius:8px;background:#fffdf8;padding:0 10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.4px;color:var(--ink);outline:none;text-transform:uppercase}
+.ag-form input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(191,95,52,.12)}
+.ag-form button{height:34px;padding:0 13px;border-radius:8px;border:0;background:var(--ink);color:#fffaf4;font-size:12px;font-weight:700;cursor:pointer}
+.ag-msg{margin-top:6px;font-size:11px;color:#a23b2a}
+.ag-msg:empty{display:none}
+.access-gate.unlocked{border-style:solid;border-color:rgba(95,135,95,.3);background:rgba(244,249,240,.72)}
+.access-gate.unlocked .ag-desc,.access-gate.unlocked .ag-actions,.access-gate.unlocked .ag-form{display:none}
+.access-gate.unlocked .ag-relock{display:inline}
+.access-gate.unlocked .ag-state{color:#3f7a4a;border-color:rgba(95,135,95,.35)}
+.lock-text{color:var(--muted);font-size:13px}
 .side-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--muted)}
 .side-head .online{color:var(--lime);display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .side-head .online::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime)}
@@ -285,7 +315,7 @@ html.js .reveal.in{opacity:1;transform:none}
 @media print{
   @page{size:A4;margin:12mm 13mm}
   html,body{background:#fff!important;color:#111827!important;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif!important;font-size:10px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sky,.aurora,#bg,.cursor-glow,.vignette,header,.ticker-section,.cta,.contact-side,.no-print,.sec-watermark,.profile-head{display:none!important}
+  .sky,.aurora,#bg,.cursor-glow,.vignette,header,.ticker-section,.cta,.contact-side,.no-print,.sec-watermark,.profile-head,.access-gate{display:none!important}
   .section::after,.contact::after,.entries::before,.contact-inner::before{display:none!important}
   main{max-width:none!important;margin:0!important;padding:0!important}
   .print-head{display:flex!important;justify-content:space-between;align-items:center;font-size:8.5px;letter-spacing:.08em;color:#6b7280;border-bottom:1.5px solid #111827;padding-bottom:4px;margin-bottom:8px}
@@ -411,12 +441,25 @@ html.js .reveal.in{opacity:1;transform:none}
 
     <aside class="hero-side" aria-label="联系方式与关键数字">
       <div class="profile-head">
-        <figure class="side-photo"><img src="assets/avatar-qianxi.jpg" alt="千汐的个人照片" width="900" height="900" loading="eager" decoding="async"></figure>
+        <figure class="side-photo locked" id="avatarBox" aria-label="头像已隐藏，需千汐本人同意后查看"><span class="photo-lock" aria-hidden="true"><b>LOCKED</b><span>头像已隐藏</span></span></figure>
         <div class="profile-meta">
           <strong>千汐</strong>
           <span class="pm-role">软件测试工程师</span>
           <span class="pm-tag">福州 · 可即时到岗</span>
         </div>
+      </div>
+      <div class="access-gate" id="accessGate">
+        <div class="ag-top"><span class="ag-title" id="gateTitle">头像与手机号已隐藏</span><span class="ag-state" id="gateState">未授权</span><button type="button" class="ag-relock" id="gateRelock">重新锁定</button></div>
+        <p class="ag-desc">需千汐本人同意。点「发邮件申请」，同意后会收到授权码，再点「输入授权码」解锁（7 天内有效）。</p>
+        <div class="ag-actions">
+          <a class="ag-btn primary" id="requestMail" href="#">发邮件申请</a>
+          <button class="ag-btn" type="button" id="gateToggle">输入授权码</button>
+        </div>
+        <form class="ag-form" id="gateForm" hidden>
+          <input id="gateCode" type="text" placeholder="QX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="授权码">
+          <button type="submit">解锁</button>
+        </form>
+        <p class="ag-msg" id="gateMsg" role="status"></p>
       </div>
       <div class="side-head"><span>PROFILE / 01</span><span class="online">AVAILABLE</span></div>
       <dl class="side-list">
@@ -426,7 +469,7 @@ html.js .reveal.in{opacity:1;transform:none}
         </div>
         <div class="side-row">
           <dt>PHONE</dt>
-          <dd><button type="button" class="reveal-btn" id="phoneReveal">点击显示手机号</button><a id="phoneLink" href="#" rel="nofollow" hidden></a></dd>
+          <dd><span class="lock-text" id="phoneLocked">已隐藏 · 需本人同意</span><a id="phoneLink" href="#" rel="nofollow" hidden></a></dd>
         </div>
         <div class="side-row">
           <dt>GITHUB</dt>
@@ -640,7 +683,7 @@ html.js .reveal.in{opacity:1;transform:none}
   }
   if (mailPrint) mailPrint.textContent = mail;
 
-  var phoneReveal = document.getElementById("phoneReveal");
+  var phoneLocked = document.getElementById("phoneLocked");
   var phoneLink = document.getElementById("phoneLink");
   function showPhone(){
     if (phoneLink) {
@@ -648,22 +691,129 @@ html.js .reveal.in{opacity:1;transform:none}
       phoneLink.href = "tel:" + phoneDigits;
       phoneLink.target = "_self";
       phoneLink.removeAttribute("hidden");
-      phoneLink.classList.remove("no-print");
     }
-    if (phoneReveal) phoneReveal.remove();
+    if (phoneLocked) phoneLocked.setAttribute("hidden", "");
   }
-  if (phoneReveal) {
-    phoneReveal.addEventListener("click", showPhone);
+  function hidePhone(){
+    if (phoneLink) {
+      phoneLink.setAttribute("hidden", "");
+      phoneLink.textContent = "";
+      phoneLink.href = "#";
+    }
+    if (phoneLocked) phoneLocked.removeAttribute("hidden");
   }
 
-  /* 打印时临时填入真名与手机号；打印后恢复公开展示 */
+  /* ===== 头像与手机号访问限制：需本人同意后发授权码 ===== */
+  var ACCESS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  var ACCESS_STORE_KEY = "qx_access_until";
+  var ACCESS_HASHES = ["0447ec0c78302c6c5fd59b9c3d5744359cc906f205ddf6bfef13b11d1c4b1784", "15475584121f3f47bf8970c9183f91decd51d9620d4accff53e8abdc1b2c89a3", "336f81f23401eeaaa928ac84186dba4b8f8f5fd75afd8a1cf320fab7d498adaf", "b4e3edd59456d3c46c9971acc5080c3304f1a413aa9e3d1baba74f0bf49e73bb", "d56d0f75737a46c2b6e58cbe6fa0afde99fcb872477b438ba63a7b572a839ebc", "861e375efba966ceb65045f1f2a3c5f02b18e266fa10cc34cd32fd1dbe4aabae", "109e4163b9b5e7f78bc5e5a0044a30ee2e672ee58450834ecce4424edcb4bdb9", "4446f916a502f8c63a9fbe2101295dd5ab66a7c75e4f29b2f307d9a996555de6", "3559e8968aaa7a8d620a7a71b11e9f04f8c67b5c3c14e81754daa1cd2855edee", "6ff2a08b39e5ee26f64f5463d652f5c886a61e164842752840d6a729639c4a91", "cb766df2f94cee8d106fa28cd898f204c919ed6830e4c3d5fc1f9a129991c198", "ab19b96a33a58350395ece0fda689891cae1d9a7609edd196ac9f4d9c0884f89"];
+  var accessGate = document.getElementById("accessGate");
+  var gateTitle = document.getElementById("gateTitle");
+  var gateState = document.getElementById("gateState");
+  var gateRelock = document.getElementById("gateRelock");
+  var gateToggle = document.getElementById("gateToggle");
+  var gateForm = document.getElementById("gateForm");
+  var gateCode = document.getElementById("gateCode");
+  var gateMsg = document.getElementById("gateMsg");
+  var avatarBox = document.getElementById("avatarBox");
+
+  function readAccess(){
+    try {
+      var t = parseInt(localStorage.getItem(ACCESS_STORE_KEY) || "0", 10);
+      return t > Date.now();
+    } catch (e) { return false; }
+  }
+  function writeAccess(){
+    try { localStorage.setItem(ACCESS_STORE_KEY, String(Date.now() + ACCESS_TTL_MS)); } catch (e) {}
+  }
+  function clearAccess(){
+    try { localStorage.removeItem(ACCESS_STORE_KEY); } catch (e) {}
+  }
+  function sha256Hex(str){
+    if (!(window.crypto && window.crypto.subtle)) return Promise.resolve("");
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function applyUnlocked(){
+    if (avatarBox) {
+      if (!avatarBox.querySelector("img")) {
+        var img = document.createElement("img");
+        img.src = "assets/avatar-qianxi.jpg";
+        img.alt = "千汐的个人照片";
+        img.width = 900; img.height = 900; img.decoding = "async";
+        avatarBox.insertBefore(img, avatarBox.firstChild);
+      }
+      avatarBox.classList.remove("locked");
+      avatarBox.setAttribute("aria-label", "千汐的个人照片");
+    }
+    document.documentElement.classList.add("access-granted");
+    if (accessGate) accessGate.classList.add("unlocked");
+    if (gateState) gateState.textContent = "已授权";
+    if (gateTitle) gateTitle.textContent = "已获授权查看";
+    if (gateMsg) gateMsg.textContent = "";
+    showPhone();
+  }
+  function applyLocked(){
+    document.documentElement.classList.remove("access-granted");
+    if (avatarBox) {
+      var oldImg = avatarBox.querySelector("img");
+      if (oldImg) oldImg.remove();
+      avatarBox.classList.add("locked");
+      avatarBox.setAttribute("aria-label", "头像已隐藏，需千汐本人同意后查看");
+    }
+    if (accessGate) accessGate.classList.remove("unlocked");
+    if (gateState) gateState.textContent = "未授权";
+    if (gateTitle) gateTitle.textContent = "头像与手机号已隐藏";
+    if (gateForm) gateForm.hidden = true;
+    if (gateMsg) gateMsg.textContent = "";
+    hidePhone();
+  }
+
+  var requestMail = document.getElementById("requestMail");
+  if (requestMail) {
+    var reqSubject = "申请查看千汐的手机号与头像";
+    var reqBody = "你好千汐，\n\n我想申请查看你简历网站上的手机号和头像。\n\n称呼：\n公司/事由：\n\n请回复是否同意，并附上授权码，谢谢！";
+    requestMail.href = "mailto:" + mail + "?subject=" + encodeURIComponent(reqSubject) + "&body=" + encodeURIComponent(reqBody);
+  }
+  if (gateToggle && gateForm) {
+    gateToggle.addEventListener("click", function(){
+      gateForm.hidden = !gateForm.hidden;
+      if (!gateForm.hidden && gateCode) gateCode.focus();
+    });
+  }
+  if (gateForm) {
+    gateForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var code = (gateCode && gateCode.value ? gateCode.value : "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!code) { if (gateMsg) gateMsg.textContent = "请输入授权码"; return; }
+      sha256Hex(code).then(function(h){
+        if (h && ACCESS_HASHES.indexOf(h) !== -1) {
+          writeAccess();
+          if (gateCode) gateCode.value = "";
+          applyUnlocked();
+        } else {
+          if (gateMsg) gateMsg.textContent = "授权码不正确，请检查或发邮件申请";
+        }
+      }).catch(function(){
+        if (gateMsg) gateMsg.textContent = "当前浏览器无法校验授权码，请换浏览器或邮件联系";
+      });
+    });
+  }
+  if (gateRelock) {
+    gateRelock.addEventListener("click", function(){ clearAccess(); applyLocked(); });
+  }
+  if (readAccess()) applyUnlocked(); else applyLocked();
+
+  /* 打印时临时填入真名；仅在已获授权时显示手机号，打印后恢复 */
   window.addEventListener("beforeprint", function(){
     for (var j = 0; j < realEls.length; j++) realEls[j].textContent = realName;
-    showPhone();
+    if (readAccess()) showPhone(); else hidePhone();
     document.documentElement.classList.add("printing");
   });
   window.addEventListener("afterprint", function(){
     document.documentElement.classList.remove("printing");
+    if (readAccess()) showPhone(); else hidePhone();
   });
 
   /* ===== 移动端菜单 ===== */
