@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>吴荣辉 — 软件测试工程师 · 个人简历</title>
-<meta name="description" content="吴荣辉的个人简历：软件测试工程师，从 0 到 1 独立做过 4 个落地项目，2 个公网可访问网站。功能测试、缺陷闭环、回归验证与 AI 辅助开发。">
-<meta property="og:title" content="吴荣辉 — 软件测试工程师 · 个人简历">
+<title>千汐 — 软件测试工程师 · 个人简历</title>
+<meta name="description" content="千汐的个人简历：软件测试工程师，从 0 到 1 独立做过 4 个落地项目，2 个公网可访问网站。功能测试、缺陷闭环、回归验证与 AI 辅助开发。">
+<meta property="og:title" content="千汐 — 软件测试工程师 · 个人简历">
 <meta property="og:description" content="4 个独立落地项目，2 个公网可访问网站。软件测试工程师求职简历。">
 <meta property="og:type" content="profile">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3E%E5%90%B4%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='Arial' font-weight='700'%3E%E5%8D%83%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#f6f7f9;
@@ -77,6 +77,7 @@
   .reveal{border:1px dashed #b9c2d0;background:#f8fafc;color:var(--accent);font-size:13px;font-weight:600;border-radius:7px;padding:3px 10px;cursor:pointer;font-family:inherit}
   .reveal:hover{border-color:var(--accent);background:var(--accent-soft)}
   .print-only{display:none}
+  .real{display:none}
 
   /* ===== 数据条 ===== */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 0}
@@ -135,6 +136,8 @@
     body{background:#fff;font-size:12.5px}
     header,.cta,.contact .ways,.no-print,.navtoggle,.reveal{display:none!important}
     .print-only{display:block;font-size:12px;color:#6b7280;letter-spacing:1px;margin-bottom:8px}
+    .pub{display:none!important}
+    .real{display:inline!important}
     .wrap{max-width:none;padding:0}
     .hero{padding:0 0 6px!important;grid-template-columns:1.4fr .9fr;gap:14px}
     .name{font-size:30px}
@@ -164,7 +167,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#top"><i>吴</i>吴荣辉<small>个人简历</small></a>
+      <a class="brand" href="#top"><i>千</i>千汐<small>个人简历</small></a>
       <button class="navtoggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
@@ -185,7 +188,7 @@
   <!-- ===== 首屏：个人信息 ===== -->
   <section class="hero">
     <div>
-      <h1 class="name">吴荣辉</h1>
+      <h1 class="name"><span class="pub">千汐</span><span class="real">吴荣辉</span></h1>
       <div class="role">软件测试工程师 · 独立开发者</div>
       <p class="summary">从 0 到 1 独立做过 4 个落地项目的实践型求职者：写代码、自测、部署上线都自己来，其中包括 2 个公网可访问的网站。会拆需求、写功能用例、复现缺陷并跟到关闭；能用 Python 写脚本做规则校验和数据核对，了解 SQL、Postman、Chrome DevTools 的基本用法。求职软件测试工程师，希望 1 年内独立负责一个模块的测试。</p>
       <div class="chips">
@@ -346,7 +349,7 @@
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© 2026 吴荣辉 · 个人简历</span>
+      <span>© 2026 <span class="pub">千汐</span><span class="real">吴荣辉</span> · 个人简历</span>
       <span><a href="works/">我的作品</a> · <a href="https://github.com/qianxi20" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </div>
@@ -383,7 +386,11 @@
       if(!phoneLink || phoneLink.hidden){ e.preventDefault(); showPhone(); }
     });
   }
-  window.addEventListener('beforeprint', showPhone);
+  // 打印时切换为真名版本（公网页面显示笔名「千汐」）
+  var pageTitle = document.title;
+  var realTitle = '吴荣辉 — 软件测试工程师 · 个人简历';
+  window.addEventListener('beforeprint', function(){ document.title = realTitle; showPhone(); });
+  window.addEventListener('afterprint', function(){ document.title = pageTitle; });
 
   // 移动端折叠菜单
   var toggle = document.getElementById('navToggle');
